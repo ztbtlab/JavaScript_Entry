@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>練習1: Node.js で「こんにちは」</title>
+    <style>
+      :root {
+        --bg: #f7f7f7;
+        --panel: #fff;
+        --ink: #222;
+        --accent: #2b6cb0;
+        --accent-weak: #eef2f7;
+        --term-bg: #1e1e1e;
+        --term-ink: #e6e6e6;
+        --warn-bg: #fff4e5;
+        --warn-ink: #8a5a00;
+        --radius: 8px;
+      }
+      body {
+        font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        margin: 0;
+        padding: 2rem 1rem;
+        line-height: 1.7;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        background: var(--panel);
+        padding: 1.5rem 2rem;
+        border-radius: var(--radius);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      }
+      h1 {
+        border-bottom: 3px solid var(--accent);
+        padding-bottom: 0.3rem;
+      }
+      h2 {
+        margin-top: 1.8rem;
+        color: var(--accent);
+      }
+      code {
+        background: var(--accent-weak);
+        padding: 0.1rem 0.35rem;
+        border-radius: 4px;
+        font-size: 0.95em;
+      }
+      pre.term {
+        background: var(--term-bg);
+        color: var(--term-ink);
+        padding: 1rem;
+        border-radius: 6px;
+        overflow-x: auto;
+        line-height: 1.5;
+      }
+      pre.term code {
+        background: none;
+        color: inherit;
+        padding: 0;
+      }
+      .warn {
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+        border-radius: 6px;
+        padding: 0.8rem 1rem;
+      }
+      a {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="../index.html">← 第6回トップに戻る</a></p>
+
+      <h1>練習1: Node.js で「こんにちは」</h1>
+      <p>
+        ブラウザを使わずに、<strong>ターミナルで JavaScript を動かす</strong>練習。
+        コマンドの後ろに書いた言葉（<strong>引数</strong>）を、プログラムで受け取る。
+      </p>
+      <p class="warn">
+        <strong>このページはブラウザでは動かない練習の説明ページ。</strong>
+        プログラムは VS Code のターミナルで <code>node</code> コマンドを使って動かす。
+        くわしい手順は <a href="./README.md">README.md</a> を読むこと。
+      </p>
+
+      <h2>完成イメージ</h2>
+      <pre class="term"><code>$ node main.js ロボ太 12 30
+Node.js が動いた！
+[ &#x27;…/node&#x27;, &#x27;…/main.js&#x27;, &#x27;ロボ太&#x27;, &#x27;12&#x27;, &#x27;30&#x27; ]
+こんにちは、ロボ太 さん！
+12 + 30 = 42</code></pre>
+
+      <h2>動かし方</h2>
+      <pre class="term"><code>cd lessons/lesson-06/practice-01-hello-node
+node main.js
+node main.js ロボ太 12 30</code></pre>
+
+      <h2>ファイル</h2>
+      <ul>
+        <li><a href="./main.js">main.js</a> — 穴あき。TODO 1〜4 を埋める</li>
+        <li><a href="./README.md">README.md</a> — 問題・ヒント・チェックポイント</li>
+        <li><code>answer.js</code> — 講師用の完成版（授業中は開かない）</li>
+      </ul>
+
+      <h2>完成の目安</h2>
+      <ul>
+        <li>ターミナルに「Node.js が動いた！」と出る</li>
+        <li>名前を書かないと「ゲスト」になる</li>
+        <li><code>12 + 30 = 42</code> になる（<code>1230</code> にならない）</li>
+      </ul>
+    </main>
+  </body>
+</html>

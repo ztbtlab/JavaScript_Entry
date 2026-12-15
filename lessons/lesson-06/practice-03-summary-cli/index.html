@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>練習3: センサーログ集計コマンドを作る</title>
+    <style>
+      :root {
+        --bg: #f7f7f7;
+        --panel: #fff;
+        --ink: #222;
+        --accent: #2b6cb0;
+        --accent-weak: #eef2f7;
+        --term-bg: #1e1e1e;
+        --term-ink: #e6e6e6;
+        --warn-bg: #fff4e5;
+        --warn-ink: #8a5a00;
+        --radius: 8px;
+      }
+      body {
+        font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        margin: 0;
+        padding: 2rem 1rem;
+        line-height: 1.7;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        background: var(--panel);
+        padding: 1.5rem 2rem;
+        border-radius: var(--radius);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      }
+      h1 {
+        border-bottom: 3px solid var(--accent);
+        padding-bottom: 0.3rem;
+      }
+      h2 {
+        margin-top: 1.8rem;
+        color: var(--accent);
+      }
+      code {
+        background: var(--accent-weak);
+        padding: 0.1rem 0.35rem;
+        border-radius: 4px;
+        font-size: 0.95em;
+      }
+      pre.term {
+        background: var(--term-bg);
+        color: var(--term-ink);
+        padding: 1rem;
+        border-radius: 6px;
+        overflow-x: auto;
+        line-height: 1.5;
+      }
+      pre.term code {
+        background: none;
+        color: inherit;
+        padding: 0;
+      }
+      .warn {
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+        border-radius: 6px;
+        padding: 0.8rem 1rem;
+      }
+      a {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="../index.html">← 第6回トップに戻る</a></p>
+
+      <h1>練習3: センサーログ集計コマンドを作る（発展 / 宿題）</h1>
+      <p>
+        ファイル名・列の名前・しきい値をコマンドの後ろに書くと、
+        集計してターミナルに出し、<code>summary.txt</code> にも書き残す<strong>自分だけのコマンド</strong>を作る。
+      </p>
+      <p class="warn">
+        <strong>このページはブラウザでは動かない練習の説明ページ。</strong>
+        プログラムは VS Code のターミナルで <code>node</code> コマンドを使って動かす。
+        くわしい手順は <a href="./README.md">README.md</a> を読むこと。
+      </p>
+
+      <h2>完成イメージ</h2>
+      <pre class="term"><code>$ node summary.js sensor-log.csv temperature_c 30
+--- sensor-log.csv の temperature_c ---
+件数: 20 行
+平均: 27.7
+最高: 31.1（130 秒）
+最低: 24.8（0 秒）
+30 以上: 4 回
+summary.txt に書き出しました</code></pre>
+
+      <h2>ファイル</h2>
+      <ul>
+        <li><a href="./summary.js">summary.js</a> — 穴あき。TODO 1〜7 を埋める</li>
+        <li><a href="./logic.js">logic.js</a> — 練習2 の計算係（完成済み）</li>
+        <li><a href="./package.json">package.json</a> — 完成済み（<code>"type": "module"</code> 入り）</li>
+        <li><a href="./sensor-log.csv">sensor-log.csv</a> — 練習2 と同じデータ</li>
+        <li><a href="./README.md">README.md</a> — 問題・ヒント・チェックポイント・提出方法</li>
+        <li><code>answer/</code> — 完成版（まず自分で作ってから）</li>
+      </ul>
+    </main>
+  </body>
+</html>

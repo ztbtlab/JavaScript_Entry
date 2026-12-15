@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>練習2: ページを 1 枚足して、リンクでつなぐ</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <p><a href="../index.html">← 第8回トップに戻る</a></p>
+
+      <h1>練習2: ページを 1 枚足して、リンクでつなぐ</h1>
+      <p>
+        <strong>今日の本命。</strong> Next.js では
+        <strong>フォルダとファイルを 1 つ作るだけで、ページが 1 枚増える</strong>。
+        <code>starter/</code> のアプリに <code>/about</code> ページを足し、
+        トップページから <code>Link</code> で行けるようにする。
+      </p>
+
+      <div class="warn">
+        <p><strong>⚠️ このページは「説明書」</strong></p>
+        <p>
+          アプリは自分のパソコンで動かす。詳しい説明は
+          <a href="./README.md">README.md</a>（GitHub 上で開くと読みやすい）。
+        </p>
+      </div>
+
+      <h2>動かし方</h2>
+      <pre><code>cd lessons/lesson-08/practice-02-add-page/starter
+npm install        # 最初の 1 回だけ
+npm run dev</code></pre>
+
+      <h2>やること</h2>
+      <ol>
+        <li><strong>TODO 1</strong>: <code>starter/app</code> の中に <code>about</code> フォルダを作り、その中に <code>page.js</code> を作る</li>
+        <li><strong>TODO 2</strong>: <code>starter/app/page.js</code> に <code>import Link from "next/link";</code> を書く</li>
+        <li><strong>TODO 3</strong>: トップページに <code>&lt;Link href="/about"&gt;…&lt;/Link&gt;</code> を置く</li>
+      </ol>
+
+      <h2>フォルダの形 = URL の形</h2>
+      <pre><code>starter/app/
+├── layout.js        ← 全部のページの共通の枠（青い帯）
+├── page.js          ← http://localhost:3000/        （トップ）
+└── about/
+    └── page.js      ← http://localhost:3000/about   （自分で作る）</code></pre>
+
+      <h2>完成イメージ</h2>
+      <div class="mock" aria-label="トップページの完成イメージ">
+        <div class="mock-bar">http://localhost:3000</div>
+        <div class="mock-header">わたしの Next.js サイト</div>
+        <div class="mock-body">
+          <h3>トップページ</h3>
+          <p>ここは URL の「/」に当たるページ。ファイルは app/page.js。</p>
+          <p><a href="#about-mock">このサイトについて →</a></p>
+        </div>
+      </div>
+      <div class="mock" id="about-mock" aria-label="about ページの完成イメージ">
+        <div class="mock-bar">http://localhost:3000/about</div>
+        <div class="mock-header">わたしの Next.js サイト</div>
+        <div class="mock-body">
+          <h3>このサイトについて</h3>
+          <p>Next.js の練習で作ったサイト。ページを 1 枚ずつ足していく。</p>
+          <p><a href="#">← トップへ戻る</a></p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>完成の目安</strong></p>
+        <ul>
+          <li><code>http://localhost:3000/about</code> に自分のページが出る</li>
+          <li>トップのリンクを押すと <code>/about</code> に移動する</li>
+          <li>青い帯（<code>layout.js</code>）が、どちらのページにも出ている</li>
+        </ul>
+      </div>
+
+      <div class="warn">
+        <p><strong>⚠️ このリポジトリは Public</strong></p>
+        <p>ページの文章に<strong>名前・学校名・住所は書かない</strong>。コミットメッセージや PR の文章も同じ。</p>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+/* サイト全体の見た目。ここは触らなくてよい */
+:root {
+  --bg: #f7f7f7;
+  --panel: #fff;
+  --ink: #222;
+  --accent: #2b6cb0;
+  --accent-weak: #eef2f7;
+}
+
+body {
+  font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.7;
+}
+
+.site-header {
+  background: var(--accent);
+  color: #fff;
+  padding: 0.8rem 1.5rem;
+  font-weight: bold;
+}
+
+main {
+  max-width: 640px;
+  margin: 2rem auto;
+  background: var(--panel);
+  padding: 1.5rem 2rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 0.3rem;
+}
+
+a {
+  color: var(--accent);
+  font-weight: bold;
+}
+
+.site-footer {
+  text-align: center;
+  color: #888;
+  font-size: 0.85rem;
+  padding-bottom: 2rem;
+}

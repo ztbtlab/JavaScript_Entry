@@ -365,15 +365,16 @@
           <textarea data-template>
             ## 公開のしくみ
 
-            <pre class="diagram"><code>自分のパソコン                            インターネット
-┌──────────────┐  ① npm run preview     ┌─────────────────────┐
-│ Next.js アプリ │ ── 手元でお試し         │  Cloudflare Workers  │
-│ （第8・9回）   │                        │ （世界中から見える）  │
-└──────┬───────┘                        └──────────▲──────────┘
-       │ ② git push                                  │ ④ npm run deploy
-       ▼                                             │
-   GitHub（PR） ───── ③ 講師が取ってくる ─────► 講師のパソコン
-</code></pre>
+            <pre class="diagram"><code>自分のパソコン（Next.js アプリ） … ① npm run preview で手元でお試し
+               │ ② git push
+               ▼
+            GitHub（PR）
+               │ ③ 講師が取ってくる
+               ▼
+            講師のパソコン
+               │ ④ npm run deploy
+               ▼
+            Cloudflare Workers（インターネット・世界中から見える）</code></pre>
 
             - **OpenNext**: Next.js を Cloudflare Workers で動く形に **変換する道具**
             - **wrangler**（ラングラー）: 手元で動かす・公開する **コマンド**

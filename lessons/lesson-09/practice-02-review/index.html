@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>練習2: AI のコードをレビューする</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <p><a href="../index.html">← 第9回トップに戻る</a></p>
+
+      <h1>練習2: センサーモニター（AI が出したコード）</h1>
+      <p>
+        このページは、<code>spec.md</code> の仕様を AI に渡して出てきた（ことにした）コードで動いている。
+        <strong>一見ちゃんと動いているように見えるが、仕様と合わないところが 5 つ混ざっている。</strong>
+        見つけて、直し方を言葉にするのが今日の練習。
+      </p>
+
+      <!-- しきい値の入力。main.js が thresholdInput / checkButton として使う -->
+      <div class="controls">
+        <label for="threshold">しきい値（℃）</label>
+        <input id="threshold" type="number" step="0.1" value="30" />
+        <button id="check" type="button">チェック</button>
+      </div>
+
+      <!-- 件数（例: 20 件中 8 件が警告）が入る場所 -->
+      <span class="summary" id="summary" aria-live="polite"></span>
+      <!-- 最高・平均の温度が入る場所 -->
+      <span class="stats" id="stats"></span>
+
+      <table>
+        <thead>
+          <tr>
+            <th>経過時間</th>
+            <th>温度</th>
+            <th>明るさ</th>
+            <th>判定</th>
+          </tr>
+        </thead>
+        <!-- ui.js の showReadings が行を入れる -->
+        <tbody id="rows"></tbody>
+      </table>
+
+      <div class="note">
+        <p><strong>やること</strong></p>
+        <ol>
+          <li><code>spec.md</code>（AI に渡した仕様）を読む</li>
+          <li><code>ai-output.md</code>（AI の説明文）と、<code>logic.js</code> / <code>ui.js</code> / <code>main.js</code> を読む</li>
+          <li><code>review-checklist.md</code> を見ながら、おかしいところを <code>review.md</code> に書く</li>
+          <li><code>fix-request.md</code> に、AI への修正依頼文を書く</li>
+          <li>最後に、<strong>自分の手で</strong>コードを直す（AI の答えを貼り付けない）</li>
+        </ol>
+        <p>くわしい手順は <code>README.md</code> を見ること。</p>
+      </div>
+
+      <div class="warn">
+        <p>
+          <strong>⚠️ Live Server で開くこと。</strong>
+          ダブルクリック（<code>file://</code>）では <code>import</code> が動かない（第5回と同じ）。
+          <br />
+          <strong>⚠️ 平均の温度が出ない？</strong>
+          それも不具合の 1 つ。<code>F12</code> で Console の<strong>エラー 1 行目</strong>を読もう。
+        </p>
+      </div>
+    </main>
+
+    <!-- type="module" が付いているので import が使える -->
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

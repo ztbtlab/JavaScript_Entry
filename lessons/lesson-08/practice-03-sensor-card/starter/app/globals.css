@@ -1,0 +1,67 @@
+/* サイト全体の見た目。ここは触らなくてよい */
+:root {
+  --bg: #f7f7f7;
+  --panel: #fff;
+  --ink: #222;
+  --accent: #2b6cb0;
+  --accent-weak: #eef2f7;
+  --hot-bg: #fdecea;
+  --hot-ink: #b3261e;
+}
+
+body {
+  font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 760px;
+  margin: 2rem auto;
+  background: var(--panel);
+  padding: 1.5rem 2rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 0.3rem;
+}
+
+/* カードを横に並べる箱（入りきらないと次の行へ折り返す） */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+/* SensorCard 1 枚の見た目 */
+.card {
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  background: var(--accent-weak);
+}
+
+.card p {
+  margin: 0.2rem 0;
+}
+
+.card-time {
+  font-weight: bold;
+  color: var(--accent);
+}
+
+/* 発展用: 暑いときのカード（className="card hot" で使える） */
+.card.hot {
+  background: var(--hot-bg);
+  border-color: var(--hot-ink);
+}
+
+.card.hot .card-time {
+  color: var(--hot-ink);
+}

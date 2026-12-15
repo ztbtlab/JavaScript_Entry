@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>練習3: センサーのカードを部品にして並べる</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <p><a href="../index.html">← 第8回トップに戻る</a></p>
+
+      <h1>練習3: センサーのカードを部品にして並べる（発展 / 宿題）</h1>
+      <p>
+        第6回のセンサーログ（<code>time_s</code> / <code>temperature_c</code> / <code>light</code>）を、
+        <strong>カード 1 枚＝記録 1 行</strong>にして並べる。
+        カードの形は <code>SensorCard</code> という<strong>部品（コンポーネント）</strong>にまとめ、
+        <code>map</code> で 8 回使う。
+      </p>
+
+      <div class="warn">
+        <p><strong>⚠️ このページは「説明書」</strong></p>
+        <p>
+          アプリは自分のパソコンで動かす。詳しい説明は
+          <a href="./README.md">README.md</a>（GitHub 上で開くと読みやすい）。
+        </p>
+      </div>
+
+      <h2>動かし方</h2>
+      <pre><code>cd lessons/lesson-08/practice-03-sensor-card/starter
+npm install        # 最初の 1 回だけ
+npm run dev</code></pre>
+
+      <h2>部品の使い方（渡す側と受け取る側）</h2>
+      <pre><code>// page.js（渡す側）
+&lt;SensorCard time={0} temperature={24.1} light={512} /&gt;
+
+// components/SensorCard.js（受け取る側）
+export default function SensorCard({ time, temperature, light }) {
+  return &lt;div className="card"&gt;…&lt;/div&gt;;
+}</code></pre>
+
+      <h2>完成イメージ</h2>
+      <div class="mock" aria-label="完成イメージ">
+        <div class="mock-bar">http://localhost:3000</div>
+        <div class="mock-body">
+          <h3>センサーログ</h3>
+          <p>記録の数: 8 件</p>
+          <div class="mock-cards">
+            <div class="mock-card"><strong>0 秒</strong><br />温度: 24.1 ℃<br />明るさ: 512</div>
+            <div class="mock-card"><strong>10 秒</strong><br />温度: 24.3 ℃<br />明るさ: 498</div>
+            <div class="mock-card"><strong>20 秒</strong><br />温度: 25 ℃<br />明るさ: 530</div>
+            <div class="mock-card"><strong>30 秒</strong><br />温度: 26.8 ℃<br />明るさ: 610</div>
+            <div class="mock-card"><strong>40 秒</strong><br />温度: 28.9 ℃<br />明るさ: 702</div>
+            <div class="mock-card hot"><strong>50 秒</strong><br />温度: 30.4 ℃<br />明るさ: 760</div>
+            <div class="mock-card"><strong>60 秒</strong><br />温度: 29.7 ℃<br />明るさ: 744</div>
+            <div class="mock-card"><strong>70 秒</strong><br />温度: 27.5 ℃<br />明るさ: 655</div>
+          </div>
+          <p><small>※ 赤いカード（30℃ 以上）は発展課題。できなくても合格。</small></p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>完成の目安</strong></p>
+        <ul>
+          <li>カードが 8 枚並び、秒数・温度・明るさが出ている</li>
+          <li>8 枚とも <code>map</code> で出している（手で 8 回書いていない）</li>
+          <li>ブラウザの Console に <code>key</code> の警告が出ていない</li>
+        </ul>
+      </div>
+
+      <div class="warn">
+        <p><strong>⚠️ このリポジトリは Public</strong></p>
+        <p>文章やデータに<strong>名前・学校名・住所は書かない</strong>。コミットメッセージや PR の文章も同じ。</p>
+      </div>
+    </main>
+  </body>
+</html>

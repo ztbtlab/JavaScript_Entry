@@ -1,0 +1,130 @@
+/* 練習ページ（説明ページ）の見た目。ここは触らなくてよい（色は CSS 変数でまとめてある） */
+:root {
+  --bg: #f7f7f7;
+  --panel: #fff;
+  --ink: #222;
+  --accent: #2b6cb0;
+  --accent-weak: #eef2f7;
+  --warn-bg: #fff4e5;
+  --warn-ink: #8a5a00;
+  --term-bg: #272822;
+  --term-ink: #f8f8f2;
+  --hot-bg: #fdecea;
+  --hot-ink: #b3261e;
+  --radius: 8px;
+}
+
+body {
+  font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  margin: 0;
+  padding: 2rem 1rem;
+  line-height: 1.7;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--panel);
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+h2 {
+  color: var(--accent);
+  margin-top: 2rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+code {
+  background: var(--accent-weak);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+
+/* ターミナルに打つコマンドやコードの見本 */
+pre {
+  background: var(--term-bg);
+  color: var(--term-ink);
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+.note {
+  background: var(--accent-weak);
+  border-radius: 6px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.warn {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-radius: 6px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+/* 完成イメージ（ブラウザの画面のまね） */
+.mock {
+  border: 1px solid #ccc;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 1rem 0;
+}
+
+.mock-bar {
+  background: #e8e8e8;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+  color: #555;
+  font-family: monospace;
+}
+
+.mock-body {
+  padding: 1rem 1.5rem;
+}
+
+.mock-header {
+  background: var(--accent);
+  color: #fff;
+  padding: 0.5rem 1.5rem;
+  font-weight: bold;
+}
+
+.mock-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.6rem;
+}
+
+.mock-card {
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.4rem 0.7rem;
+  background: var(--accent-weak);
+  font-size: 0.9rem;
+}
+
+.mock-card.hot {
+  background: var(--hot-bg);
+  border-color: var(--hot-ink);
+}

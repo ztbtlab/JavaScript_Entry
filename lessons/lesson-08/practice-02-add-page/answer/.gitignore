@@ -1,0 +1,14 @@
+# npm install で作られる部品置き場（とても大きいので Git に入れない）
+/node_modules
+
+# npm run dev / npm run build で作られる作業フォルダ（自動で作り直されるので Git に入れない）
+/.next/
+/out/
+
+# 秘密情報を書くファイル（第7回で習ったとおり、絶対に Git に入れない）
+.env*
+
+# そのほか
+.DS_Store
+npm-debug.log*
+next-env.d.ts

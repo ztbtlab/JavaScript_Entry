@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>第8回: Next.js 体験</title>
+    <style>
+      /* 最小限の見やすさ優先スタイル（色は CSS 変数でまとめる） */
+      :root {
+        --bg: #f7f7f7;
+        --panel: #fff;
+        --ink: #222;
+        --accent: #2b6cb0;
+        --accent-ink: #1a4b80;
+        --accent-weak: #eef2f7;
+        --tag-bg: #e6f0fb;
+        --badge-bg: #fde68a;
+        --badge-ink: #8a5a00;
+        --warn-bg: #fff4e5;
+        --warn-ink: #8a5a00;
+        --radius: 8px;
+      }
+      body {
+        font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        margin: 0;
+        padding: 2rem 1rem;
+        line-height: 1.7;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        background: var(--panel);
+        padding: 1.5rem 2rem;
+        border-radius: var(--radius);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      }
+      h1 {
+        border-bottom: 3px solid var(--accent);
+        padding-bottom: 0.3rem;
+      }
+      h2 {
+        margin-top: 2rem;
+        color: var(--accent);
+      }
+      ol.practices li {
+        margin-bottom: 0.8rem;
+      }
+      code {
+        background: var(--accent-weak);
+        padding: 0.1rem 0.35rem;
+        border-radius: 4px;
+        font-size: 0.95em;
+      }
+      ul.tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.5rem;
+        padding: 0;
+        list-style: none;
+      }
+      ul.tags li {
+        background: var(--tag-bg);
+        color: var(--accent-ink);
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.9rem;
+      }
+      .badge {
+        display: inline-block;
+        background: var(--badge-bg);
+        color: var(--badge-ink);
+        padding: 0.1rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        margin-left: 0.3rem;
+      }
+      .warn {
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+        border-radius: 6px;
+        padding: 1rem;
+        margin-top: 1rem;
+      }
+      a {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>第8回: Next.js 体験</h1>
+      <p>
+        今日のゴールは、<strong>Next.js（ネクスト ジェイエス）という「Web アプリの骨組み」を使って、
+        自分のアプリを作り、ページを 1 枚足す</strong>こと。
+        これまでは <code>index.html</code> と <code>main.js</code> を自分で全部書いていたが、
+        今日は<strong>用意された骨組みの上に、自分の部品を足していく</strong>作り方を体験する。
+        ここで作るアプリが、第10回の最終制作（インターネットに公開する作品）の土台になる。
+      </p>
+
+      <h2>今日のキーワード</h2>
+      <ul class="tags" aria-label="今日のキーワード">
+        <li>フレームワーク（骨組み）</li>
+        <li>Next.js</li>
+        <li>npx create-next-app</li>
+        <li>npm run dev</li>
+        <li>localhost:3000</li>
+        <li>app フォルダ = URL</li>
+        <li>page.js（ページ）</li>
+        <li>layout.js（共通の枠）</li>
+        <li>JSX</li>
+        <li>Link</li>
+        <li>コンポーネント（部品）</li>
+        <li>props（部品に渡す値）</li>
+      </ul>
+
+      <div class="warn">
+        <p><strong>⚠️ 今日は Live Server を使わない</strong></p>
+        <p>
+          Next.js のアプリは、<code>index.html</code> をダブルクリックしても Live Server でも動かない。
+          VS Code のターミナルで <code>npm run dev</code> を打つと「開発サーバー」が起動するので、
+          ブラウザで <code>http://localhost:3000</code> を開く。
+          止めるときはターミナルで <code>Ctrl + C</code>。
+        </p>
+        <p>
+          準備として、ターミナルで <code>node -v</code> を打ち、
+          <strong><code>v20.9.0</code> 以上</strong>（<code>v20.9</code>〜、<code>v22</code>、<code>v24</code> など）
+          になっていることを確かめておくこと（第6回で入れた Node.js をそのまま使う）。
+        </p>
+      </div>
+
+      <h2>授業スライド（講師用）</h2>
+      <p>
+        <a href="./slides/index.html">第8回 スライド（Reveal.js / ブラウザ全画面）</a>
+        — 授業進行用。矢印キー／スペースで進む、<code>S</code> キーでスピーカーノート表示。
+      </p>
+
+      <h2>練習問題</h2>
+      <ol class="practices">
+        <li>
+          <a href="./practice-01-create-app/index.html">練習1: Next.js のアプリを作って動かす</a>
+          — <code>npx create-next-app</code> → <code>npm run dev</code> →
+          <code>app/page.js</code> を書き換えて、保存で画面が変わるのを見る
+        </li>
+        <li>
+          <a href="./practice-02-add-page/index.html">練習2: ページを 1 枚足して、リンクでつなぐ</a>
+          — <code>app/about/page.js</code> を作り、<code>Link</code> でトップから行けるようにする
+          （<strong>今日の本命</strong>）
+        </li>
+        <li>
+          <a href="./practice-03-sensor-card/index.html">練習3: センサーのカードを部品にして並べる</a>
+          <span class="badge">発展 / 宿題</span>
+          — <code>SensorCard</code> コンポーネントと props、<code>map</code> でカードを並べる
+        </li>
+      </ol>
+      <p>
+        <small>
+          ※ 練習3 は<strong>発展課題</strong>。授業内は練習1・2を進め、早く終わった人だけ練習3に進む。
+          練習3は全員、宿題として家で取り組み、<strong>自分で切ったブランチから PR で提出</strong>する。
+        </small>
+      </p>
+
+      <h2>提出のしかた（第5回からと同じ）</h2>
+      <ul>
+        <li>
+          自分で <code>feature/lesson-08-0X-...-xx</code> ブランチを作って、PR で提出する
+          （<code>xx</code> は講師が配る自分の記号）
+        </li>
+        <li>
+          <strong>今日だけの注意: <code>node_modules</code> フォルダは提出しない。</strong>
+          とても大きい部品置き場で、<code>npm install</code> でいつでも作り直せるため。
+          <code>git add</code> の前に <code>git status</code> を見て、
+          <code>node_modules</code> や <code>.next</code> が出てこないことを確かめる
+          （<code>.gitignore</code> が入っていれば自動で外れる）
+        </li>
+        <li>
+          各練習の <code>answer/</code> フォルダは<strong>講師の模範解答置き場</strong>。見てもよいが、そこに提出はしない
+        </li>
+        <li>⚠️ <code>main</code> ブランチと <code>answer/*</code> ブランチは消さないこと</li>
+      </ul>
+      <p>
+        <strong>このリポジトリは Public（世界中から見える）</strong>。
+        ページの文章・コミットメッセージ・PR のタイトル・説明に、
+        <strong>本名・学校名・住所などは書かない</strong>。
+      </p>
+
+      <h2>うまく動かないときは（この順で確認）</h2>
+      <ol>
+        <li>
+          ターミナルが<strong>アプリのフォルダの中</strong>にいるか
+          （<code>package.json</code> があるフォルダ。<code>cd</code> で移動してから <code>npm run dev</code>）
+        </li>
+        <li>
+          <code>npm install</code> を済ませたか
+          （<code>'next' は、内部コマンド…として認識されていません</code> /
+          <code>next: command not found</code> と出たら、まだ）
+        </li>
+        <li>
+          ブラウザに<strong>赤いエラー画面</strong>が出たら、いちばん上の 1 行と、
+          指されているファイル名・行番号を読む
+        </li>
+        <li>
+          新しいページが <code>404</code> になるときは、ファイル名が <code>page.js</code> か、
+          フォルダが <code>app</code> の中にあるかを確かめる
+        </li>
+        <li>
+          <code>Port 3000 is in use</code> と出たら、前に起動したサーバーが残っている。
+          そのまま表示された別の番号（<code>3001</code> など）を開くか、前のターミナルで <code>Ctrl + C</code>
+        </li>
+      </ol>
+
+      <h2>生徒用ノート</h2>
+      <p>
+        今日の内容のまとめ: <a href="./student-note.md">student-note.md</a>
+        <br />
+        <small>
+          ※ このファイルは Markdown（マークダウン）という書式で書かれている。
+          ブラウザで開くと文字がそのまま見えるので、授業前に印刷した紙の方を見るか、
+          GitHub 上で開くと読みやすい表示になる。
+        </small>
+      </p>
+    </main>
+  </body>
+</html>

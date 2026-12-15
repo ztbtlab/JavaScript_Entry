@@ -1,0 +1,11 @@
+{
+  "name": "practice-03-summary-cli",
+  "version": "1.0.0",
+  "description": "Arduino のセンサーログ（CSV）を集計するコマンド",
+  "type": "module",
+  "main": "summary.js",
+  "scripts": {
+    "summary": "node summary.js sensor-log.csv temperature_c 30"
+  },
+  "license": "ISC"
+}

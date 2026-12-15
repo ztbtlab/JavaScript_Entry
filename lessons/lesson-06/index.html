@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>第6回: Node.js 入門</title>
+    <style>
+      /* 最小限の見やすさ優先スタイル（色は CSS 変数でまとめる） */
+      :root {
+        --bg: #f7f7f7;
+        --panel: #fff;
+        --ink: #222;
+        --accent: #2b6cb0;
+        --accent-ink: #1a4b80;
+        --accent-weak: #eef2f7;
+        --tag-bg: #e6f0fb;
+        --badge-bg: #fde68a;
+        --badge-ink: #8a5a00;
+        --warn-bg: #fff4e5;
+        --warn-ink: #8a5a00;
+        --radius: 8px;
+      }
+      body {
+        font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        margin: 0;
+        padding: 2rem 1rem;
+        line-height: 1.7;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        background: var(--panel);
+        padding: 1.5rem 2rem;
+        border-radius: var(--radius);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      }
+      h1 {
+        border-bottom: 3px solid var(--accent);
+        padding-bottom: 0.3rem;
+      }
+      h2 {
+        margin-top: 2rem;
+        color: var(--accent);
+      }
+      ol.practices li {
+        margin-bottom: 0.8rem;
+      }
+      code {
+        background: var(--accent-weak);
+        padding: 0.1rem 0.35rem;
+        border-radius: 4px;
+        font-size: 0.95em;
+      }
+      ul.tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.5rem;
+        padding: 0;
+        list-style: none;
+      }
+      ul.tags li {
+        background: var(--tag-bg);
+        color: var(--accent-ink);
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.9rem;
+      }
+      .badge {
+        display: inline-block;
+        background: var(--badge-bg);
+        color: var(--badge-ink);
+        padding: 0.1rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        margin-left: 0.3rem;
+      }
+      .warn {
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+        border-radius: 6px;
+        padding: 1rem;
+        margin-top: 1rem;
+      }
+      a {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>第6回: Node.js 入門（Arduino のログを処理する）</h1>
+      <p>
+        これまで JavaScript は<strong>ブラウザの中</strong>で動かしてきた。
+        今日は <strong>Node.js（ノード）</strong> を使って、<strong>ブラウザの外＝ターミナル</strong>で JS を動かす。
+        題材は Arduino で測った<strong>センサーのログ（CSV）</strong>。
+        ファイルを読んで、平均・最高・最低を出す<strong>自分だけのコマンド</strong>を作る。
+      </p>
+
+      <h2>今日のキーワード</h2>
+      <ul class="tags" aria-label="今日のキーワード">
+        <li>Node.js</li>
+        <li>ターミナル</li>
+        <li>node コマンド</li>
+        <li>process.argv（引数）</li>
+        <li>npm init</li>
+        <li>package.json</li>
+        <li>"type": "module"</li>
+        <li>CSV</li>
+        <li>fs（ファイルの読み書き）</li>
+        <li>readFileSync</li>
+        <li>split / map</li>
+        <li>CLI（コマンド）</li>
+      </ul>
+
+      <div class="warn">
+        <p><strong>⚠️ 今日はブラウザでは動かさない</strong></p>
+        <p>
+          練習のプログラムは、VS Code の<strong>ターミナル</strong>（メニューの
+          <strong>ターミナル → 新しいターミナル</strong>）で <code>node main.js</code> のように実行する。
+          <code>console.log</code> の結果も、ブラウザの Console ではなく<strong>ターミナル</strong>に出る。
+          最初に <code>node -v</code> と打って、<code>v22.…</code> のような数字が出るか確かめよう。
+        </p>
+      </div>
+
+      <h2>授業スライド（講師用）</h2>
+      <p>
+        <a href="./slides/index.html">第6回 スライド（Reveal.js / ブラウザ全画面）</a>
+        — 授業進行用。矢印キー／スペースで進む、<code>S</code> キーでスピーカーノート表示。
+      </p>
+
+      <h2>練習問題</h2>
+      <ol class="practices">
+        <li>
+          <a href="./practice-01-hello-node/index.html">練習1: Node.js で「こんにちは」</a>
+          — <code>node main.js</code> と <code>process.argv</code>（コマンドの後ろの言葉を受け取る）
+        </li>
+        <li>
+          <a href="./practice-02-read-csv/index.html">練習2: Arduino のログ（CSV）を読んで集計する</a>
+          — <code>npm init</code> / <code>readFileSync</code> / <code>split</code> / <code>map</code>
+          （<strong>今日の本命</strong>）
+        </li>
+        <li>
+          <a href="./practice-03-summary-cli/index.html">練習3: センサーログ集計コマンドを作る</a>
+          <span class="badge">発展 / 宿題</span>
+          — ファイル名・列・しきい値を引数で切り替え、<code>summary.txt</code> に書き出す
+        </li>
+      </ol>
+      <p>
+        <small>
+          ※ 練習3 は<strong>発展課題</strong>。授業内は練習1・2を進め、早く終わった人だけ練習3に進む。
+          練習3は全員、宿題として家で取り組み、<strong>自分で切ったブランチから PR で提出</strong>する。
+        </small>
+      </p>
+
+      <h2>提出のしかた（第5回と同じ）</h2>
+      <ul>
+        <li>
+          自分で <code>feature/lesson-06-0X-…-xx</code> ブランチを作って、PR で提出する
+          （<code>xx</code> は講師が配る自分の記号）
+        </li>
+        <li>
+          <code>answer/*</code> ブランチと各練習の <code>answer</code>（<code>answer.js</code> / <code>answer/</code> フォルダ）は
+          <strong>講師の模範解答置き場</strong>。見てもよいが、そこに提出はしない
+        </li>
+        <li>⚠️ <code>main</code> ブランチと <code>answer/*</code> ブランチは消さないこと</li>
+      </ul>
+      <p>
+        <strong>このリポジトリは Public（世界中から見える）</strong>。
+        コミットメッセージ・PR のタイトル・説明・CSV の中に、
+        <strong>本名・学校名・住所・測った場所が分かる情報などは書かない</strong>。
+      </p>
+
+      <h2>うまく動かないときは（この順で確認）</h2>
+      <ol>
+        <li>
+          <code>node -v</code> で数字が出るか（出なければ Node.js が入っていない。講師に声をかける）
+        </li>
+        <li>
+          <strong>ターミナルがいまいるフォルダ</strong>は正しいか。
+          <code>ENOENT: no such file or directory</code> は「そのファイルが見つからない」の意味。
+          <code>cd</code> で練習のフォルダに移動してから実行する
+        </li>
+        <li>
+          <code>Cannot use import statement outside a module</code> や黄色い警告が出たら、
+          <code>package.json</code> に <code>"type": "module"</code> があるか
+        </li>
+        <li><strong>エラーの 1 行目</strong>と、その下の <code>main.js:12</code> のような<strong>行番号</strong>を読む</li>
+        <li>値がおかしいときは <code>console.log(...)</code> を足して、途中の中身をターミナルで見る</li>
+      </ol>
+
+      <h2>生徒用ノート</h2>
+      <p>
+        今日の内容のまとめ: <a href="./student-note.md">student-note.md</a>
+        <br />
+        <small>
+          ※ このファイルは Markdown（マークダウン）という書式で書かれている。
+          ブラウザで開くと文字がそのまま見えるので、授業前に印刷した紙の方を見るか、
+          GitHub 上で開くと読みやすい表示になる。
+        </small>
+      </p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>練習1: JSON を fetch して表にする</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <p><a href="../index.html">← 第7回トップに戻る</a></p>
+
+      <h1>練習1: JSON を fetch して表にする</h1>
+      <p>
+        同じフォルダにある <code>sensor-data.json</code>（センサーの記録）を
+        <strong><code>fetch</code> で取りに行き</strong>、表にして出す練習。
+        前回は Node.js でファイルを読んだ。今日は <strong>ブラウザが「ください」と頼んで受け取る</strong>。
+      </p>
+
+      <div class="controls">
+        <button id="loadButton" type="button">データを読み込む</button>
+      </div>
+
+      <!-- 件数や「読み込み中」を映す場所。JS からは statusLabel という名前で扱う -->
+      <p id="status" class="status" aria-live="polite">まだ読み込んでいません</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>時間（秒）</th>
+            <th>温度（℃）</th>
+            <th>明るさ</th>
+          </tr>
+        </thead>
+        <!-- 中身は JS が作る。最初は空っぽ -->
+        <tbody id="tableBody"></tbody>
+      </table>
+
+      <div class="note">
+        <p><strong>完成の目安</strong></p>
+        <ul>
+          <li>ボタンを押すと、表に 15 行のデータが出る</li>
+          <li>表の上に「15 件読み込みました」と出る</li>
+          <li>もう一度押しても、行が 30 行に増えない（同じ 15 行のまま）</li>
+        </ul>
+        <p>
+          ⚠️ <strong>Live Server で開くこと。</strong>ダブルクリックで開く（アドレスが
+          <code>file://</code>）と <code>fetch</code> が失敗する。
+          編集するのは <code>main.js</code> だけ。
+        </p>
+      </div>
+    </main>
+
+    <!-- 自分で書くファイル。main.js の TODO を埋める -->
+    <script src="main.js"></script>
+  </body>
+</html>

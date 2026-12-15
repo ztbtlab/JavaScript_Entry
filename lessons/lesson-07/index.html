@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>第7回: Web の仕組みと外部 API</title>
+    <style>
+      /* 最小限の見やすさ優先スタイル（色は CSS 変数でまとめる） */
+      :root {
+        --bg: #f7f7f7;
+        --panel: #fff;
+        --ink: #222;
+        --accent: #2b6cb0;
+        --accent-ink: #1a4b80;
+        --accent-weak: #eef2f7;
+        --tag-bg: #e6f0fb;
+        --badge-bg: #fde68a;
+        --badge-ink: #8a5a00;
+        --warn-bg: #fff4e5;
+        --warn-ink: #8a5a00;
+        --radius: 8px;
+      }
+      body {
+        font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        margin: 0;
+        padding: 2rem 1rem;
+        line-height: 1.7;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        background: var(--panel);
+        padding: 1.5rem 2rem;
+        border-radius: var(--radius);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      }
+      h1 {
+        border-bottom: 3px solid var(--accent);
+        padding-bottom: 0.3rem;
+      }
+      h2 {
+        margin-top: 2rem;
+        color: var(--accent);
+      }
+      ol.practices li {
+        margin-bottom: 0.8rem;
+      }
+      code {
+        background: var(--accent-weak);
+        padding: 0.1rem 0.35rem;
+        border-radius: 4px;
+        font-size: 0.95em;
+      }
+      ul.tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.5rem;
+        padding: 0;
+        list-style: none;
+      }
+      ul.tags li {
+        background: var(--tag-bg);
+        color: var(--accent-ink);
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.9rem;
+      }
+      .badge {
+        display: inline-block;
+        background: var(--badge-bg);
+        color: var(--badge-ink);
+        padding: 0.1rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        margin-left: 0.3rem;
+      }
+      .warn {
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+        border-radius: 6px;
+        padding: 1rem;
+        margin-top: 1rem;
+      }
+      a {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>第7回: Web の仕組みと外部 API</h1>
+      <p>
+        今日は <strong>「ブラウザがサーバーに頼んで、データを受け取る」</strong>しくみを体験する。
+        使う道具は <code>fetch</code>（取ってくる）と <strong>JSON</strong>（データの書き方）。
+        自分のフォルダのファイルから始めて、最後は<strong>インターネットの向こうの天気サーバー</strong>から
+        今の気温を取ってくる。
+      </p>
+      <p>
+        Arduino は <strong>測る</strong>のが得意。PC 側の JS は、測ったデータを <strong>集めて・整理して・見せる</strong>のが得意。
+        前回（Node.js）と今日で、その「PC 側の仕事」の道具がそろう。
+      </p>
+
+      <h2>今日のキーワード</h2>
+      <ul class="tags" aria-label="今日のキーワード">
+        <li>サーバー / クライアント</li>
+        <li>リクエスト（ください）</li>
+        <li>レスポンス（返事）</li>
+        <li>URL とクエリ</li>
+        <li>ステータスコード（200 / 404）</li>
+        <li>JSON（ジェイソン）</li>
+        <li>fetch</li>
+        <li>async / await</li>
+        <li>API（エーピーアイ）</li>
+        <li>Network タブ</li>
+        <li>try / catch</li>
+        <li>API キーと .gitignore</li>
+      </ul>
+
+      <div class="warn">
+        <p><strong>⚠️ 今日も「ダブルクリックで開く」と動かない</strong></p>
+        <p>
+          <code>fetch</code> はサーバーに頼む道具なので、<code>index.html</code> をダブルクリックで開く
+          （アドレスが <code>file://</code> で始まる）と失敗する。
+          第5回と同じく VS Code で <code>index.html</code> を右クリック →
+          <strong>Open with Live Server</strong> で開くこと。
+          練習2・3 は<strong>インターネットにつながっている</strong>必要もある。
+        </p>
+      </div>
+
+      <h2>授業スライド（講師用）</h2>
+      <p>
+        <a href="./slides/index.html">第7回 スライド（Reveal.js / ブラウザ全画面）</a>
+        — 授業進行用。矢印キー／スペースで進む、<code>S</code> キーでスピーカーノート表示。
+      </p>
+
+      <h2>練習問題</h2>
+      <ol class="practices">
+        <li>
+          <a href="./practice-01-json/index.html">練習1: JSON を fetch して表にする</a>
+          — 同じフォルダの <code>sensor-data.json</code> を <code>fetch</code> → <code>response.json()</code> → 表に並べる
+        </li>
+        <li>
+          <a href="./practice-02-weather-api/index.html">練習2: 公開 API で今の気温を取る</a>
+          — 天気の API（Open-Meteo）に頼み、JSON の階層をたどって気温を出す（<strong>今日の本命</strong>）
+        </li>
+        <li>
+          <a href="./practice-03-city-weather/index.html">練習3: 都市を選んで天気を出す</a>
+          <span class="badge">発展 / 宿題</span>
+          — 「読み込み中・成功・失敗」の 3 つの状態と <code>try</code> / <code>catch</code>、<code>response.ok</code>
+        </li>
+      </ol>
+      <p>
+        <small>
+          ※ 練習3 は<strong>発展課題</strong>。授業内は練習1・2を進め、早く終わった人だけ練習3に進む。
+          練習3は全員、宿題として家で取り組み、<strong>自分で切ったブランチから PR で提出</strong>する。
+        </small>
+      </p>
+
+      <h2>提出のしかた（第5回からと同じ）</h2>
+      <ul>
+        <li>
+          練習ごとに <strong>自分で <code>feature/lesson-07-0X-...-xx</code> ブランチを作って、PR で提出する</strong>
+          （<code>xx</code> は講師が配る自分の記号）
+        </li>
+        <li>ブランチを作る前に <code>git switch main</code> → <code>git pull</code> で最新にしておく</li>
+        <li>
+          <code>answer/*</code> ブランチと各練習の <code>answer.js</code> / <code>answer/</code> フォルダは
+          <strong>講師の模範解答置き場</strong>。見てもよいが、そこに提出はしない
+        </li>
+        <li>⚠️ <code>main</code> ブランチと <code>answer/*</code> ブランチは消さないこと</li>
+      </ul>
+      <p>
+        <strong>このリポジトリは Public（世界中から見える）</strong>。
+        コミットメッセージ・PR のタイトル・説明に、
+        <strong>本名・学校名・住所などは書かない</strong>。
+        今日から「API キー」の話も出てくる。<strong>パスワードやキーも絶対にコミットしない</strong>。
+      </p>
+
+      <h2>うまく動かないときは（この順で確認）</h2>
+      <ol>
+        <li>
+          <strong>アドレス欄</strong>が <code>http://127.0.0.1:...</code> になっているか
+          （<code>file://</code> なら Live Server で開き直す）
+        </li>
+        <li>
+          <code>F12</code>（Mac は <code>⌘ + Option + I</code>）で DevTools を開き、
+          <strong>Console のエラー 1 行目</strong>を読む
+        </li>
+        <li>
+          <strong>Network タブ</strong>を開いてからもう一度ボタンを押し、
+          頼んだ行の状態（<code>200</code> / <code>404</code> / <code>400</code>）を見る
+        </li>
+        <li>画面に <code>[object Promise]</code> が出たら <strong><code>await</code> の付け忘れ</strong></li>
+        <li>画面に <code>undefined</code> が出たら、<code>data.○○</code> の<strong>名前か階層</strong>がちがう</li>
+        <li>練習2・3 で <code>Failed to fetch</code> が出たら、インターネットにつながっているか確かめる</li>
+      </ol>
+
+      <h2>生徒用ノート</h2>
+      <p>
+        今日の内容のまとめ: <a href="./student-note.md">student-note.md</a>
+        <br />
+        <small>
+          ※ このファイルは Markdown（マークダウン）という書式で書かれている。
+          ブラウザで開くと文字がそのまま見えるので、授業前に印刷した紙の方を見るか、
+          GitHub 上で開くと読みやすい表示になる。
+        </small>
+      </p>
+
+      <p>
+        <small>
+          天気データ: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>（CC BY 4.0）
+        </small>
+      </p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>練習2: 公開 API で今の気温を取る</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <p><a href="../index.html">← 第7回トップに戻る</a></p>
+
+      <h1>練習2: 公開 API で今の気温を取る</h1>
+      <p>
+        練習1 は自分のフォルダのファイルを取りに行った。今度は
+        <strong>インターネットの向こうの天気サーバー</strong>に「名古屋の今の気温をください」と頼む。
+        こういう「頼めばデータを返してくれる窓口」を <strong>API</strong> と呼ぶ。
+      </p>
+
+      <div class="controls">
+        <button id="loadButton" type="button">名古屋の今の天気を取る</button>
+      </div>
+
+      <p id="status" class="status" aria-live="polite">ボタンを押すと天気サーバーに問い合わせます</p>
+
+      <!-- 天気を出すカード。中の 3 か所を JS が書き換える -->
+      <div class="card">
+        <p class="big"><span id="temperature">--</span></p>
+        <p>風の速さ: <span id="wind">--</span></p>
+        <p>観測時刻: <span id="time">--</span></p>
+      </div>
+
+      <p class="credit">
+        天気データ: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>（CC BY 4.0）
+      </p>
+
+      <div class="note">
+        <p><strong>完成の目安</strong></p>
+        <ul>
+          <li>ボタンを押すと、気温が「8.4 °C」のように出る（数は今の名古屋の気温）</li>
+          <li>風の速さと観測時刻も出る</li>
+          <li>Console に、届いた JSON 全体が出ている（<code>console.log(data)</code>）</li>
+        </ul>
+        <p>
+          編集するのは <code>main.js</code> だけ。Live Server で開くこと。
+          <code>F12</code> の <strong>Network タブ</strong>を開いてからボタンを押すと、
+          天気サーバーとのやりとりが見える。
+        </p>
+      </div>
+    </main>
+
+    <!-- 自分で書くファイル。main.js の TODO を埋める -->
+    <script src="main.js"></script>
+  </body>
+</html>

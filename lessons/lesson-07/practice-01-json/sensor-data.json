@@ -1,0 +1,17 @@
+[
+  { "time_s": 0, "temperature_c": 22.4, "light": 512 },
+  { "time_s": 10, "temperature_c": 22.5, "light": 530 },
+  { "time_s": 20, "temperature_c": 22.7, "light": 548 },
+  { "time_s": 30, "temperature_c": 22.9, "light": 575 },
+  { "time_s": 40, "temperature_c": 23.1, "light": 610 },
+  { "time_s": 50, "temperature_c": 23.4, "light": 642 },
+  { "time_s": 60, "temperature_c": 23.8, "light": 701 },
+  { "time_s": 70, "temperature_c": 24.2, "light": 756 },
+  { "time_s": 80, "temperature_c": 24.6, "light": 803 },
+  { "time_s": 90, "temperature_c": 24.9, "light": 790 },
+  { "time_s": 100, "temperature_c": 25.1, "light": 688 },
+  { "time_s": 110, "temperature_c": 24.8, "light": 534 },
+  { "time_s": 120, "temperature_c": 24.3, "light": 421 },
+  { "time_s": 130, "temperature_c": 23.9, "light": 365 },
+  { "time_s": 140, "temperature_c": 23.6, "light": 318 }
+]

@@ -1,0 +1,8 @@
+# ↓ 自分のアプリの .gitignore の最後に、この 7 行を書き足す
+
+# OpenNext が作るファイル（コミットしない）
+.open-next
+
+# wrangler が作るファイルと、秘密を入れるファイル（コミットしない）
+.wrangler
+.dev.vars*

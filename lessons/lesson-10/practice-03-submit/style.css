@@ -1,0 +1,95 @@
+/* 練習のページの見た目。ここは触らなくてよい（色は CSS 変数でまとめてある） */
+:root {
+  --bg: #f7f7f7;
+  --panel: #fff;
+  --ink: #222;
+  --accent: #2b6cb0;
+  --accent-weak: #eef2f7;
+  --warn-bg: #fff4e5;
+  --warn-ink: #8a5a00;
+  --radius: 8px;
+}
+
+body {
+  font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  margin: 0;
+  padding: 2rem 1rem;
+  line-height: 1.7;
+}
+
+main {
+  max-width: 620px;
+  margin: 0 auto;
+  background: var(--panel);
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+code {
+  background: var(--accent-weak);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+
+.note {
+  background: var(--accent-weak);
+  border-radius: 6px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.warn {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-radius: 6px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+/* 手順の一覧 */
+ol.steps li {
+  margin-bottom: 0.6rem;
+}
+
+pre {
+  background: #272822;
+  color: #f8f8f2;
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th,
+td {
+  border: 1px solid #ddd;
+  padding: 0.4rem 0.6rem;
+  vertical-align: top;
+}
+
+th {
+  background: var(--accent-weak);
+}

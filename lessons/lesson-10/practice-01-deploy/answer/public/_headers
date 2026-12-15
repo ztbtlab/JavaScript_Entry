@@ -1,0 +1,4 @@
+# Next.js が作る画像や JS をブラウザに長く覚えさせる設定（public/_headers に置く）
+# 中身は書き換えなくてよい
+/_next/static/*
+  Cache-Control: public,max-age=31536000,immutable

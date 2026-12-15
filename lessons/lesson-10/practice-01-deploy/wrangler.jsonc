@@ -1,0 +1,32 @@
+// 公開の設定ファイル（wrangler.jsonc）
+// 自分のアプリのフォルダ（package.json がある場所）にコピーして使う。
+//
+// 埋めるのは ____ の 2 か所だけ。どちらも同じ名前にする。
+//   名前の決まり: jsentry-10-（講師が配る自分の記号）  例: jsentry-10-a7
+//   使える文字: 小文字の英字・数字・ハイフン（-）だけ。本名や学校名は入れない
+//   この名前がそのまま公開 URL の頭になる: https://jsentry-10-a7.（講師の名前）.workers.dev
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"main": ".open-next/worker.js",
+	"name": "____",
+	"compatibility_date": "2026-12-14",
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			// 自分自身を指す設定。上の name と同じ名前にする
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "____"
+		}
+	],
+	"images": {
+		// 画像を最適化する機能（next/image）を使うための設定。触らなくてよい
+		"binding": "IMAGES"
+	}
+}

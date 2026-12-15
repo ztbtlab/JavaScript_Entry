@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>練習1: 自分のアプリを公開できる形にする</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <p><a href="../index.html">← 第10回トップに戻る</a></p>
+
+      <h1>練習1: 自分のアプリを公開できる形にする</h1>
+      <p>
+        <strong>今日の本命。</strong> 第8・9回で作った Next.js アプリを、
+        <strong>Cloudflare Workers</strong> で公開できる形に整える。
+        この練習はブラウザの中ではなく、<strong>VS Code のターミナル</strong>で進める。
+        詳しい手順は <a href="./README.md">README.md</a>（GitHub 上で開くと読みやすい）。
+      </p>
+
+      <div class="warn">
+        <p><strong>⚠️ 公開（deploy）は講師がやる</strong></p>
+        <ul>
+          <li>Cloudflare のアカウントは作らない。<code>wrangler login</code> もしない</li>
+          <li>みんなは <code>npm run preview</code> で確かめて、push して、公開依頼票を出すまで</li>
+          <li>「ログイン」「サインイン」の画面が出たら、何もせず講師を呼ぶ</li>
+        </ul>
+      </div>
+
+      <h2>やること（6 ステップ）</h2>
+      <ol class="steps">
+        <li>
+          <strong>秘密チェック</strong>: アプリのフォルダで <code>git status</code>。
+          <code>.env</code> が出たら止めて講師を呼ぶ
+        </li>
+        <li>
+          <strong>道具を入れる</strong>:
+          <pre><code>npm install @opennextjs/cloudflare
+npm install --save-dev wrangler</code></pre>
+        </li>
+        <li>
+          <strong>設定ファイルを置く</strong>: この練習フォルダの
+          <a href="./wrangler.jsonc"><code>wrangler.jsonc</code></a> と
+          <a href="./open-next.config.ts"><code>open-next.config.ts</code></a> を、自分のアプリの
+          <code>package.json</code> の隣にコピー。<code>wrangler.jsonc</code> の <code>____</code>（2 か所）を
+          <code>jsentry-10-（自分の記号）</code> にする
+        </li>
+        <li>
+          <strong>3 か所を書き足す</strong>: <code>package.json</code> の <code>scripts</code> に
+          <code>preview</code> / <code>deploy</code>、<code>next.config.mjs</code>（<code>cacheComponents</code> を消して 1 行足す）、
+          <code>.gitignore</code>（3 行）
+        </li>
+        <li>
+          <strong>手元で本番のお試し</strong>: <code>npm run preview</code> →
+          <code>http://localhost:8787</code> を開いて自分のアプリが出れば成功
+        </li>
+        <li>
+          <strong>push して公開依頼票</strong>:
+          <a href="./deploy-request.md"><code>deploy-request.md</code></a> を埋めて PR の説明に貼り、講師に伝える
+        </li>
+      </ol>
+
+      <div class="note">
+        <p><strong>完成の目安</strong></p>
+        <ul>
+          <li><code>npm run preview</code> で <code>http://localhost:8787</code> に自分のアプリが出る</li>
+          <li><code>git status</code> に <code>.env</code> / <code>.open-next</code> / <code>node_modules</code> が出てこない</li>
+          <li>PR に公開依頼票が貼ってある</li>
+        </ul>
+        <p>
+          設定ファイルの完成形は <code>answer/</code> フォルダにある（記号が <code>a7</code> の人の例）。
+          設定ファイルは写してよい。<code>name</code> だけは自分の記号に変えること。
+        </p>
+      </div>
+
+      <h2>よくあるつまずき</h2>
+      <table>
+        <tr>
+          <th>出たもの</th>
+          <th>直し方</th>
+        </tr>
+        <tr>
+          <td><code>Missing script: "preview"</code></td>
+          <td><code>package.json</code> の <code>scripts</code> に書き足す（前の行のカンマも）</td>
+        </tr>
+        <tr>
+          <td>ブラウザに 500 Internal Server Error</td>
+          <td><code>next.config.mjs</code> の <code>cacheComponents: true</code> を消して、もう一度 preview</td>
+        </tr>
+        <tr>
+          <td><code>Cannot find module '@opennextjs/cloudflare'</code></td>
+          <td>アプリのフォルダで手順 2 の <code>npm install</code> をやり直す</td>
+        </tr>
+        <tr>
+          <td>ログイン画面が開いた</td>
+          <td>何もせず閉じて講師を呼ぶ</td>
+        </tr>
+      </table>
+
+      <div class="warn">
+        <p><strong>⚠️ 公開したページは世界中の誰でも見られる</strong></p>
+        <p>
+          画面・コード・コミットメッセージに、<strong>本名・学校名・住所・顔写真</strong>を入れない。
+          API キーなどの秘密はコードに書かない。必要なら講師に相談する。
+        </p>
+      </div>
+    </main>
+  </body>
+</html>

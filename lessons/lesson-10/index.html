@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>第10回: 最終制作発表</title>
+    <style>
+      /* 最小限の見やすさ優先スタイル（色は CSS 変数でまとめる） */
+      :root {
+        --bg: #f7f7f7;
+        --panel: #fff;
+        --ink: #222;
+        --accent: #2b6cb0;
+        --accent-ink: #1a4b80;
+        --accent-weak: #eef2f7;
+        --tag-bg: #e6f0fb;
+        --badge-bg: #fde68a;
+        --badge-ink: #8a5a00;
+        --warn-bg: #fff4e5;
+        --warn-ink: #8a5a00;
+        --radius: 8px;
+      }
+      body {
+        font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        margin: 0;
+        padding: 2rem 1rem;
+        line-height: 1.7;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        background: var(--panel);
+        padding: 1.5rem 2rem;
+        border-radius: var(--radius);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      }
+      h1 {
+        border-bottom: 3px solid var(--accent);
+        padding-bottom: 0.3rem;
+      }
+      h2 {
+        margin-top: 2rem;
+        color: var(--accent);
+      }
+      ol.practices li {
+        margin-bottom: 0.8rem;
+      }
+      code {
+        background: var(--accent-weak);
+        padding: 0.1rem 0.35rem;
+        border-radius: 4px;
+        font-size: 0.95em;
+      }
+      ul.tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.5rem;
+        padding: 0;
+        list-style: none;
+      }
+      ul.tags li {
+        background: var(--tag-bg);
+        color: var(--accent-ink);
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.9rem;
+      }
+      .badge {
+        display: inline-block;
+        background: var(--badge-bg);
+        color: var(--badge-ink);
+        padding: 0.1rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        margin-left: 0.3rem;
+      }
+      .warn {
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+        border-radius: 6px;
+        padding: 1rem;
+        margin-top: 1rem;
+      }
+      a {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>第10回: 最終制作発表</h1>
+      <p>
+        いよいよ最終回。今日のゴールは 2 つ。1 つめは、第8・9回で作ってきた
+        <strong>自分の Next.js アプリをインターネットに公開する</strong>こと
+        （<strong>Cloudflare Workers</strong>＝クラウドフレア ワーカーズ。Cloudflare という会社が貸してくれる、Web アプリを動かす場所）。
+        2 つめは、<strong>みんなの前で 3 分発表して、公開 URL を提出する</strong>こと。
+        新しい文法は出てこない。<strong>1 年間の集大成を「人に見せられる形」にする</strong>回。
+      </p>
+
+      <h2>今日のキーワード</h2>
+      <ul class="tags" aria-label="今日のキーワード">
+        <li>公開（デプロイ）</li>
+        <li>Cloudflare Workers</li>
+        <li>OpenNext（Next.js を Cloudflare で動かす変換器）</li>
+        <li>wrangler.jsonc（公開の設定ファイル）</li>
+        <li>npm run preview（手元で本番のお試し）</li>
+        <li>npm run deploy（講師が実行）</li>
+        <li>公開 URL</li>
+        <li>.env / 秘密をコミットしない</li>
+        <li>発表シート</li>
+        <li>相互レビュー</li>
+        <li>ふり返り</li>
+      </ul>
+
+      <div class="warn">
+        <p><strong>⚠️ 公開（deploy）は講師が行う</strong></p>
+        <p>
+          Cloudflare の<strong>アカウントはみんなは作らない</strong>。
+          みんなは手元で <code>npm run preview</code> まで確かめて、ブランチを push したら
+          <strong>講師に「公開依頼票」を出す</strong>。講師が講師のアカウントで
+          <code>npm run deploy</code> し、公開 URL を返す。
+          <strong>講師以外の人が <code>wrangler login</code> をしないこと。</strong>
+        </p>
+      </div>
+
+      <div class="warn">
+        <p><strong>⚠️ 公開したページは世界中の誰でも見られる</strong></p>
+        <p>
+          画面・コード・コミットメッセージ・発表シートに、<strong>本名・学校名・住所・顔写真</strong>を入れない。
+          <code>.env</code> や <code>.dev.vars</code>、API キー（合言葉のような秘密の文字列）は
+          <strong>コミットしない</strong>（<code>.gitignore</code> に入っているか確かめる）。
+        </p>
+      </div>
+
+      <h2>授業スライド（講師用）</h2>
+      <p>
+        <a href="./slides/index.html">第10回 スライド（Reveal.js / ブラウザ全画面）</a>
+        — 授業進行用。矢印キー／スペースで進む、<code>S</code> キーでスピーカーノート表示。
+      </p>
+
+      <h2>練習問題</h2>
+      <ol class="practices">
+        <li>
+          <a href="./practice-01-deploy/index.html">練習1: 自分のアプリを公開できる形にする</a>
+          — 秘密チェック → 設定ファイル 3 つ → <code>npm run preview</code> → push → 公開依頼票
+          （<strong>今日の本命</strong>。deploy は講師）
+        </li>
+        <li>
+          <a href="./practice-02-presentation/index.html">練習2: 3 分発表の準備と相互レビュー</a>
+          — <code>presentation.md</code>（発表シート）を埋める ／ 聞く側は相互レビューシート
+        </li>
+        <li>
+          <a href="./practice-03-submit/index.html">練習3: 公開 URL を提出して 1 年をふり返る</a>
+          <span class="badge">仕上げ / 宿題</span>
+          — 提出チェックリスト → PR で提出 → ふり返りシート
+        </li>
+      </ol>
+      <p>
+        <small>
+          ※ 授業内は練習1 → 練習2 → 発表会 → 練習3 の順に進む。
+          練習3 のふり返りシートは家で仕上げて、<strong>1 週間以内に PR で提出</strong>する。
+        </small>
+      </p>
+
+      <h2>今日の時間の流れ（2 時間）</h2>
+      <ol>
+        <li>前回（第9回 AI で加速する）のふり返り — 10 分</li>
+        <li>今日のゴールと「公開」のしくみ — 10 分</li>
+        <li><strong>練習1: 公開の準備</strong>（preview まで。講師が順に deploy）— 35 分</li>
+        <li>練習2: 発表シートを書く（この間に講師が deploy を進める）— 15 分</li>
+        <li>休憩 — 5 分</li>
+        <li><strong>発表会</strong>（1 人 3 分 ＋ 質問 1 分、聞く人は相互レビュー）— 35 分</li>
+        <li>練習3: 提出とふり返り、1 年のまとめ — 10 分</li>
+      </ol>
+
+      <h2>テーマに迷ったら（Arduino 経験者向け）</h2>
+      <ul>
+        <li>
+          <strong>Arduino で測ったデータを Web で見られるようにする</strong>
+          （第6回の CSV 集計 → 第7回の JSON 表示 → 第8回の Next.js ページ、の合わせ技）
+        </li>
+        <li>
+          実物の Arduino が手元に無い・つなげない場合は、<strong>模擬データ</strong>
+          （自分で作った CSV / JSON）で代用してよい。発表で「模擬データです」と一言そえる
+        </li>
+      </ul>
+
+      <h2>提出のしかた（第5回からと同じ）</h2>
+      <ul>
+        <li>
+          自分で <code>feature/lesson-10-final-xx</code> ブランチ（<code>xx</code> は講師が配る自分の記号）を作り、
+          <strong>PR で提出</strong>する
+        </li>
+        <li>PR の説明に <strong>公開 URL</strong> と <strong>Issue 番号</strong>を書く</li>
+        <li>
+          <code>answer/*</code> ブランチと各練習の <code>answer/</code> フォルダは
+          <strong>講師の見本置き場</strong>。見てもよいが、そこに提出はしない
+        </li>
+        <li>⚠️ <code>main</code> ブランチと <code>answer/*</code> ブランチは消さないこと</li>
+      </ul>
+
+      <h2>うまくいかないときは（この順で確認）</h2>
+      <ol>
+        <li>
+          アプリのフォルダ（<code>package.json</code> がある場所）で <code>npm run dev</code> が動くか。
+          動かないなら、まず第8回の状態に戻す
+        </li>
+        <li><code>npm install</code> を最後まで（エラーなしで）やり終えたか</li>
+        <li>
+          <code>next.config.mjs</code> に <code>cacheComponents: true</code> が残っていないか
+          （残っていると preview で 500 エラーになる）
+        </li>
+        <li><code>wrangler.jsonc</code> の <code>name</code> と <code>service</code> が同じ名前になっているか</li>
+        <li>ターミナルのエラーの <strong>1 行目</strong>を読む。わからなければ講師を呼ぶ</li>
+      </ol>
+
+      <h2>生徒用ノート</h2>
+      <p>
+        今日の内容と 1 年のまとめ: <a href="./student-note.md">student-note.md</a>
+        <br />
+        <small>
+          ※ このファイルは Markdown（マークダウン）という書式で書かれている。
+          ブラウザで開くと文字がそのまま見えるので、授業前に印刷した紙の方を見るか、
+          GitHub 上で開くと読みやすい表示になる。
+        </small>
+      </p>
+    </main>
+  </body>
+</html>

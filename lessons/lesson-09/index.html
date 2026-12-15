@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>第9回: AI で加速する</title>
+    <style>
+      /* 最小限の見やすさ優先スタイル（色は CSS 変数でまとめる） */
+      :root {
+        --bg: #f7f7f7;
+        --panel: #fff;
+        --ink: #222;
+        --accent: #2b6cb0;
+        --accent-ink: #1a4b80;
+        --accent-weak: #eef2f7;
+        --tag-bg: #e6f0fb;
+        --badge-bg: #fde68a;
+        --badge-ink: #8a5a00;
+        --warn-bg: #fff4e5;
+        --warn-ink: #8a5a00;
+        --radius: 8px;
+      }
+      body {
+        font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        margin: 0;
+        padding: 2rem 1rem;
+        line-height: 1.7;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        background: var(--panel);
+        padding: 1.5rem 2rem;
+        border-radius: var(--radius);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      }
+      h1 {
+        border-bottom: 3px solid var(--accent);
+        padding-bottom: 0.3rem;
+      }
+      h2 {
+        margin-top: 2rem;
+        color: var(--accent);
+      }
+      ol.practices li {
+        margin-bottom: 0.8rem;
+      }
+      code {
+        background: var(--accent-weak);
+        padding: 0.1rem 0.35rem;
+        border-radius: 4px;
+        font-size: 0.95em;
+      }
+      ul.tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.5rem;
+        padding: 0;
+        list-style: none;
+      }
+      ul.tags li {
+        background: var(--tag-bg);
+        color: var(--accent-ink);
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.9rem;
+      }
+      .badge {
+        display: inline-block;
+        background: var(--badge-bg);
+        color: var(--badge-ink);
+        padding: 0.1rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        margin-left: 0.3rem;
+      }
+      .warn {
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+        border-radius: 6px;
+        padding: 1rem;
+        margin-top: 1rem;
+      }
+      a {
+        color: var(--accent);
+      }
+          /* 今日の流れ（仕様 → 生成 → レビュー → 修正依頼 → 取り込み） */
+      ol.flow {
+        counter-reset: none;
+        padding-left: 1.4rem;
+      }
+      ol.flow li {
+        margin-bottom: 0.4rem;
+      }
+      .who {
+        display: inline-block;
+        font-size: 0.78rem;
+        padding: 0.05rem 0.5rem;
+        border-radius: 999px;
+        margin-left: 0.3rem;
+        background: var(--tag-bg);
+        color: var(--accent-ink);
+      }
+      .who.teacher {
+        background: var(--badge-bg);
+        color: var(--badge-ink);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>第9回: AI で加速する</h1>
+      <p>
+        今日から <strong>AI（Claude）</strong>を授業に入れる。ただし、AI に「全部作ってもらう」回ではない。
+        今日の主役は 3 つの力。<strong>① 作ってほしいものを日本語の仕様書にする力</strong>、
+        <strong>② AI の出力を読んで、おかしいところを見つける力</strong>、
+        <strong>③ 直してほしいところを、はっきり言葉にして頼む力</strong>。
+        AI は<strong>代わりに考えてくれる人</strong>ではなく、<strong>考えた人を速くする道具（加速装置）</strong>。
+      </p>
+
+      <h2>今日のキーワード</h2>
+      <ul class="tags" aria-label="今日のキーワード">
+        <li>AI（Claude）</li>
+        <li>仕様書</li>
+        <li>しきい値</li>
+        <li>境界（以上 / より大きい）</li>
+        <li>できたら終わりの条件</li>
+        <li>やらないこと</li>
+        <li>レビュー</li>
+        <li>ハルシネーション</li>
+        <li>MDN で確かめる</li>
+        <li>修正依頼文</li>
+        <li>取り込む（貼り付けない）</li>
+        <li>AI 利用ログ</li>
+      </ul>
+
+      <div class="warn">
+        <p><strong>⚠️ 今日の AI の使い方（必ず読むこと）</strong></p>
+        <p>
+          Claude は <strong>18 歳以上</strong>が使う決まりになっている。
+          だから、<strong>みんなは自分のアカウントを作らない・使わない</strong>（家でも同じ）。
+          AI への入力は<strong>講師の画面（講師のアカウント）</strong>で行い、出てきたものを全員で読む。
+          みんなの仕事は、<strong>仕様を書く・出力を批評する・修正を頼む・自分の手で取り込む</strong>こと。
+        </p>
+      </div>
+
+      <h2>今日の流れ</h2>
+      <ol class="flow">
+        <li>日本語で<strong>仕様書</strong>を書く <span class="who">みんな</span></li>
+        <li>仕様書を Claude に入力して、コードを出してもらう <span class="who teacher">講師の画面</span></li>
+        <li>出てきたコードと説明を<strong>読み解き・レビュー</strong>する <span class="who">みんな</span></li>
+        <li><strong>修正依頼文</strong>を書く → 講師がもう一度 Claude に入力 <span class="who">みんな</span> <span class="who teacher">講師の画面</span></li>
+        <li>使う部分を<strong>自分の手で</strong>コードに取り込む（貼り付けない） <span class="who">みんな</span></li>
+      </ol>
+
+      <h2>授業スライド（講師用）</h2>
+      <p>
+        <a href="./slides/index.html">第9回 スライド（Reveal.js / ブラウザ全画面）</a>
+        — 授業進行用。矢印キー／スペースで進む、<code>S</code> キーでスピーカーノート表示。
+      </p>
+
+      <h2>練習問題</h2>
+      <ol class="practices">
+        <li>
+          <a href="./practice-01-spec/index.html">練習1: AI に渡す仕様書を書く</a>
+          — センサーモニター（しきい値以上で警告）の仕様を <code>spec.md</code> の 8 項目でうめる
+        </li>
+        <li>
+          <a href="./practice-02-review/index.html">練習2: AI が出したコードをレビューする</a>
+          — 仕様と合わないところ 5 つを見つけ、修正依頼文を書き、自分の手で直す（<strong>今日の本命</strong>）
+        </li>
+        <li>
+          <a href="./practice-03-final-spec/index.html">練習3: 最終制作の仕様書と AI 利用ログ</a>
+          <span class="badge">発展 / 宿題</span>
+          — 第10回で作るものの仕様書を書き、講師が Claude で生成した結果をレビューして記録する
+        </li>
+      </ol>
+      <p>
+        <small>
+          ※ 練習3 は<strong>発展課題</strong>。授業内は練習1・2を進め、早く終わった人だけ練習3に進む。
+          練習3は全員、宿題として家で取り組み、<strong>自分で切ったブランチから PR で提出</strong>する。
+          AI の返事は、講師が <strong>PR のコメント</strong>に貼る。
+        </small>
+      </p>
+
+      <h2>提出のしかた（第5回からと同じ）</h2>
+      <ul>
+        <li>
+          自分で <code>feature/lesson-09-0X-...-xx</code> ブランチ（<code>xx</code> は講師が配る自分の記号）を作って、
+          <strong>PR で提出</strong>する
+        </li>
+        <li>
+          <code>answer/*</code> ブランチと各練習の <code>answer/</code> フォルダは
+          <strong>講師の模範解答置き場</strong>。見てもよいが、そこに提出はしない
+        </li>
+        <li>⚠️ <code>main</code> ブランチと <code>answer/*</code> ブランチは消さないこと</li>
+      </ul>
+
+      <h2>AI に入力しないもの（仕様書・依頼文にも書かない）</h2>
+      <ul>
+        <li><strong>本名・学校名・住所・電話番号・メールアドレス</strong>、友だちの名前</li>
+        <li><strong>パスワード・API キー</strong>などの秘密の値</li>
+        <li>
+          AI に入力した文は、<strong>AI の会社のサーバーに送られる</strong>。
+          そしてこのリポジトリは <strong>Public（世界中から見える）</strong>。どちらにも書かない
+        </li>
+      </ul>
+
+      <h2>AI の出力を読むときの 5 つの目</h2>
+      <ol>
+        <li><strong>動かす</strong>: Console に赤いエラーが出ていないか（出ていたら 1 行目を読む）</li>
+        <li><strong>仕様と見比べる</strong>: 「以上 / より大きい」、単位、小数の桁は仕様どおりか</li>
+        <li><strong>頼んでいないこと</strong>: 「おまけ」「ついでに」が入っていないか</li>
+        <li><strong>実在するか</strong>: 見たことのない命令は MDN で調べる（ハルシネーション対策）</li>
+        <li><strong>分け方</strong>: <code>logic.js</code> に <code>document</code> が出てこないか（第5回のルール）</li>
+      </ol>
+
+      <h2>生徒用ノート</h2>
+      <p>
+        今日の内容のまとめ: <a href="./student-note.md">student-note.md</a>
+        <br />
+        <small>
+          ※ このファイルは Markdown（マークダウン）という書式で書かれている。
+          ブラウザで開くと文字がそのまま見えるので、授業前に印刷した紙の方を見るか、
+          GitHub 上で開くと読みやすい表示になる。
+        </small>
+      </p>
+    </main>
+  </body>
+</html>

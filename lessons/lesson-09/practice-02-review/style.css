@@ -1,0 +1,135 @@
+/* 練習2 の見た目。ここは触らなくてよい（色は CSS 変数でまとめてある） */
+:root {
+  --bg: #f7f7f7;
+  --panel: #fff;
+  --ink: #222;
+  --accent: #2b6cb0;
+  --accent-weak: #eef2f7;
+  --ng: #b03030;
+  --ng-weak: #fbeaea;
+  --rule: #ddd;
+  --warn-bg: #fff4e5;
+  --warn-ink: #8a5a00;
+  --radius: 8px;
+}
+
+body {
+  font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  margin: 0;
+  padding: 2rem 1rem;
+  line-height: 1.7;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  background: var(--panel);
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  font-size: 1.6rem;
+}
+
+a {
+  color: var(--accent);
+}
+
+code {
+  background: var(--accent-weak);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.95em;
+}
+
+.note {
+  background: var(--accent-weak);
+  border-radius: 6px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.warn {
+  background: var(--warn-bg);
+  color: var(--warn-ink);
+  border-radius: 6px;
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+/* しきい値の入力欄 */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 1.2rem 0;
+}
+
+.controls input {
+  font-size: 1.1rem;
+  font-family: inherit;
+  width: 6rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+}
+
+button {
+  font-size: 1.1rem;
+  font-family: inherit;
+  padding: 0.5rem 1.2rem;
+  border: 1px solid var(--accent);
+  background: var(--panel);
+  color: var(--accent);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--accent-weak);
+}
+
+.summary {
+  font-size: 1.2rem;
+  font-weight: bold;
+  display: block;
+  min-height: 1.8rem;
+}
+
+.stats {
+  display: block;
+  min-height: 1.6rem;
+  color: #555;
+}
+
+/* センサーの表 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  font-size: 0.95rem;
+}
+
+th,
+td {
+  border: 1px solid var(--rule);
+  padding: 0.3rem 0.6rem;
+  text-align: right;
+}
+
+th {
+  background: var(--accent-weak);
+  color: var(--accent);
+}
+
+/* 警告の行（ui.js が class="warning" を付ける） */
+tr.warning td {
+  background: var(--ng-weak);
+  color: var(--ng);
+  font-weight: bold;
+}

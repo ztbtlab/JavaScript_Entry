@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>練習3: 最終制作の仕様書と AI 利用ログ</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <p><a href="../index.html">← 第9回トップに戻る</a></p>
+
+      <h1>練習3: 最終制作の仕様書と AI 利用ログ（発展 / 宿題）</h1>
+      <p>
+        次回（第10回）の<strong>最終制作発表</strong>で作るものの仕様書を書き、
+        講師に Claude で生成してもらった結果を<strong>レビューして記録</strong>する。
+        第8回で作った Next.js アプリを土台にしてよい。
+      </p>
+
+      <h2>宿題の流れ（PR の上でやりとりする）</h2>
+      <ol>
+        <li>
+          <code>final-spec.md</code> と <code>ai-log.md</code> を
+          <code>my-xx/</code> フォルダ（<code>xx</code> は自分の記号）にコピーする
+        </li>
+        <li><code>my-xx/final-spec.md</code> を書いて、<strong>PR を出す</strong></li>
+        <li>講師が仕様書を<strong>講師の画面で Claude に入力</strong>し、返事を <strong>PR のコメント</strong>に貼る</li>
+        <li>返事を読んでレビューし、<code>my-xx/ai-log.md</code> に指摘と修正依頼文を書いて push</li>
+        <li>講師が修正依頼文をもう一度 Claude に入力し、返事を PR のコメントに貼る</li>
+        <li>使う部分だけを<strong>自分の手で</strong>自分の Next.js アプリに取り込み、<code>ai-log.md</code> の「取り込んだ部分」を書く</li>
+      </ol>
+
+      <h2>ファイル</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ファイル</th>
+            <th>中身</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>final-spec.md</code></td>
+            <td>最終制作の仕様書テンプレート（練習1 の 8 項目 ＋ ページ一覧・公開）</td>
+          </tr>
+          <tr>
+            <td><code>ai-log.md</code></td>
+            <td>AI 利用ログのテンプレート（依頼文・出力の要約・指摘・修正依頼・取り込んだ部分）</td>
+          </tr>
+          <tr>
+            <td><code>answer/</code></td>
+            <td>講師の記入例（部屋の暑さチェッカー）。書き方の参考に</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>テーマの例</h2>
+      <ul>
+        <li>手持ちの Arduino で測ったデータ（なければ模擬データ）を Web で見られるページ</li>
+        <li>第5回の三択クイズを Next.js でページ分けしたもの</li>
+        <li>部活や趣味の記録（個人が特定できない内容で）</li>
+      </ul>
+
+      <div class="warn">
+        <p>
+          <strong>⚠️ AI の使い方</strong>:
+          Claude は <strong>18 歳以上</strong>が使う決まりなので、家でも自分のアカウントを作らない・使わない。
+          AI への入力は講師が行う。
+          <br />
+          <strong>⚠️ 仕様書・ログ・PR に、本名・学校名・住所・パスワード・API キーを書かない。</strong>
+          このリポジトリは Public で、仕様書は AI の会社のサーバーにも送られる。
+        </p>
+      </div>
+    </main>
+  </body>
+</html>

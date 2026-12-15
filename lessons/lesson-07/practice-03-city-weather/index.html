@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>練習3: 都市を選んで天気を出す</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <p><a href="../index.html">← 第7回トップに戻る</a></p>
+
+      <h1>練習3: 都市を選んで天気を出す</h1>
+      <p>
+        都市を選ぶと、その都市の今の天気を取ってくる小さなアプリ。
+        通信には <strong>「読み込み中」「成功」「失敗」</strong>の 3 つの状態がある。
+        3 つとも画面に正しく出せたら完成。
+      </p>
+
+      <div class="controls">
+        <label for="citySelect">都市:</label>
+        <!-- value は cities.js のキーとそろえる -->
+        <select id="citySelect">
+          <option value="nagoya">名古屋</option>
+          <option value="tokyo">東京</option>
+          <option value="osaka">大阪</option>
+          <option value="sapporo">札幌</option>
+          <option value="naha">那覇</option>
+          <option value="broken">（練習用）わざと失敗する</option>
+        </select>
+      </div>
+
+      <!-- 状態を映す一行。失敗のときだけ class="error" が付いて赤くなる -->
+      <p id="status" class="status" aria-live="polite">準備中…</p>
+
+      <div class="card">
+        <p class="big"><span id="temperature">--</span></p>
+        <p>風の速さ: <span id="wind">--</span></p>
+        <p>観測時刻: <span id="time">--</span></p>
+      </div>
+
+      <p class="credit">
+        天気データ: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>（CC BY 4.0）
+      </p>
+
+      <div class="note">
+        <p><strong>完成の目安</strong></p>
+        <ul>
+          <li>開いたとき、名古屋の天気が出る</li>
+          <li>都市を選び直すと、一瞬「問い合わせ中…」が出てから、その都市の天気に変わる</li>
+          <li>「わざと失敗する」を選ぶと、赤い「取得できませんでした」が出て、カードが「--」に戻る</li>
+          <li>失敗のあとで名古屋を選び直すと、赤い表示が消えて普通に出る</li>
+        </ul>
+        <p>
+          編集するのは <code>api.js</code> / <code>ui.js</code> / <code>main.js</code>。
+          <code>import</code> を使うので <strong>Live Server で開くこと</strong>。
+        </p>
+      </div>
+    </main>
+
+    <!-- import を使うので type="module" -->
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

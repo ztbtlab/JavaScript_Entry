@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>練習3: はじめてのリポジトリ</title>
+    <style>
+      /* 見やすさ優先の最小スタイル */
+      body {
+        font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        background: #f7f7f7;
+        color: #222;
+        margin: 0;
+        padding: 2rem 1rem;
+        line-height: 1.7;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        background: #fff;
+        padding: 1.5rem 2rem;
+        border-radius: 8px;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      }
+      h1 {
+        border-bottom: 3px solid #2b6cb0;
+        padding-bottom: 0.3rem;
+      }
+      code {
+        background: #eef2f7;
+        padding: 0.1rem 0.35rem;
+        border-radius: 4px;
+      }
+      #log {
+        background: #272822;
+        color: #f8f8f2;
+        font-family: Consolas, "Courier New", monospace;
+        border-radius: 6px;
+        padding: 1rem 1rem 1rem 2.2rem;
+        min-height: 4rem;
+      }
+      #log li + li {
+        margin-top: 0.2rem;
+      }
+      .note {
+        background: #fff4e5;
+        color: #8a5a00;
+        border-radius: 6px;
+        padding: 0.8rem 1rem;
+        margin-top: 1.5rem;
+      }
+      a {
+        color: #2b6cb0;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p><a href="../index.html">← 第1回トップに戻る</a></p>
+
+      <h1>練習3: はじめてのリポジトリ</h1>
+      <p>
+        この練習の主役は <strong>Git</strong>。ページの中身は小さくてよい。
+        <code>main.js</code> を書き換えるたびに <strong>コミット（セーブポイント）</strong>を作って、
+        自分の PC の中に<strong>変更の履歴</strong>を残す。手順は <code>steps.md</code> の穴を埋めながら進める。
+      </p>
+
+      <h2>画面への出力</h2>
+      <!-- show("文字") を呼ぶと、ここに 1 行ずつ増えていく -->
+      <ol id="log" aria-live="polite"></ol>
+
+      <div class="note">
+        <p><strong>完成の目安</strong></p>
+        <ul>
+          <li>画面に「好きなもの」と「この講座でやってみたいこと」が出る</li>
+          <li>ターミナルで <code>git log --oneline</code> と打つと、コミットが <strong>2 つ</strong>並ぶ</li>
+        </ul>
+        <p>
+          ⚠️ 好きなもの・やってみたいことに、<strong>本名・学校名・住所は書かない</strong>。
+          あとで GitHub に送ると、世界中から読めるようになるため。
+        </p>
+      </div>
+    </main>
+
+    <!-- 画面に 1 行出すための関数。講師が用意したもの（触らなくてよい）。
+         画面を自分で書き換える方法は第2回で習う。 -->
+    <script>
+      function show(message) {
+        const item = document.createElement("li");
+        item.textContent = String(message);
+        document.getElementById("log").appendChild(item);
+      }
+    </script>
+
+    <!-- 自分で書くファイル。main.js の TODO を埋める -->
+    <script src="main.js"></script>
+  </body>
+</html>

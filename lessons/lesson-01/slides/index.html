@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>第1回 JS 構文基礎 + ローカル Git</title>
+
+    <!-- Reveal.js core + theme (white) + highlight (monokai) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/white.css" id="theme" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/highlight/monokai.css" id="highlight-theme" />
+
+    <style>
+      :root {
+        /* 後列からも見える字サイズを CSS 変数で統一 */
+        --base-font-size: 30px;
+        --title-scale: 1.8;
+        --title-slide-scale: 2.2;
+        --h1-size: calc(var(--base-font-size) * var(--title-scale));
+        --h2-size: calc(var(--base-font-size) * 1.4);
+        --h3-size: calc(var(--base-font-size) * 1.15);
+        --code-size: calc(var(--base-font-size) * 0.9);
+        --diagram-size: calc(var(--base-font-size) * 0.62);
+        --small-size: calc(var(--base-font-size) * 0.75);
+        --accent: #c0392b;
+        --accent-weak: #f6ece9;
+        --ink: #222;
+        --sub-ink: #555;
+        --rule: #ddd;
+        --section-gap: calc(var(--base-font-size) * 0.6);
+        --list-gap: calc(var(--section-gap) / 2);
+      }
+
+      .reveal,
+      .reveal .slides,
+      .reveal .slides section,
+      .reveal p,
+      .reveal li,
+      .reveal td,
+      .reveal th {
+        font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif;
+        color: var(--ink);
+      }
+
+      .reveal .slides {
+        font-size: var(--base-font-size);
+        text-align: left;
+      }
+
+      .reveal h1 {
+        font-size: var(--h1-size);
+        line-height: 1.25;
+        margin-bottom: var(--section-gap);
+        color: var(--ink);
+        text-transform: none;
+      }
+
+      .reveal h2 {
+        font-size: var(--h2-size);
+        line-height: 1.25;
+        margin-bottom: var(--section-gap);
+        border-bottom: 2px solid var(--accent);
+        padding-bottom: calc(var(--section-gap) / 2);
+        text-transform: none;
+      }
+
+      .reveal h3 {
+        font-size: var(--h3-size);
+        line-height: 1.3;
+        text-transform: none;
+      }
+
+      .reveal p,
+      .reveal li {
+        line-height: 1.5;
+      }
+
+      .reveal ul,
+      .reveal ol {
+        display: block;
+        margin-left: calc(var(--base-font-size) * 1.2);
+      }
+
+      .reveal li + li {
+        margin-top: var(--list-gap);
+      }
+
+      .reveal code {
+        font-size: var(--code-size);
+        background: var(--accent-weak);
+        color: var(--accent);
+        padding: 0 calc(var(--code-size) * 0.25);
+        border-radius: 4px;
+      }
+
+      .reveal pre {
+        width: 100%;
+        box-shadow: none;
+        font-size: var(--code-size);
+      }
+
+      .reveal pre code {
+        background: #272822;
+        color: #f8f8f2;
+        padding: calc(var(--code-size) * 0.8);
+        border-radius: 6px;
+        max-height: none;
+      }
+
+      /* 流れ図など、行数の多い図版は 1 枚に収まるよう小さめに組む */
+      .reveal pre.diagram {
+        font-size: var(--diagram-size);
+      }
+
+      .reveal pre.diagram code {
+        padding: calc(var(--diagram-size) * 0.8);
+        line-height: 1.35;
+      }
+
+      .reveal table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: calc(var(--base-font-size) * 0.85);
+      }
+
+      .reveal table th,
+      .reveal table td {
+        border: 1px solid var(--rule);
+        padding: calc(var(--base-font-size) * 0.35) calc(var(--base-font-size) * 0.5);
+        vertical-align: top;
+      }
+
+      .reveal table th {
+        background: var(--accent-weak);
+        color: var(--accent);
+      }
+
+      .reveal a {
+        color: var(--accent);
+        text-decoration: underline;
+      }
+
+      .reveal .slides section.title-slide h1 {
+        font-size: calc(var(--base-font-size) * var(--title-slide-scale));
+        border: none;
+      }
+
+      .reveal .slides section.title-slide {
+        text-align: center;
+      }
+
+      .reveal .slides section.title-slide ul {
+        display: inline-block;
+        text-align: left;
+      }
+
+      .sub {
+        color: var(--sub-ink);
+        font-size: var(--small-size);
+      }
+
+      .reveal ul.tags {
+        list-style: none;
+        margin-left: 0;
+        padding-left: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: calc(var(--base-font-size) * 0.3);
+        margin-top: var(--section-gap);
+      }
+
+      .reveal ul.tags li {
+        background: var(--accent-weak);
+        color: var(--accent);
+        padding: 0 calc(var(--base-font-size) * 0.4);
+        border-radius: 4px;
+        font-size: var(--small-size);
+        margin-top: 0;
+      }
+
+      .spacer {
+        display: block;
+        height: var(--section-gap);
+      }
+
+      .reveal blockquote {
+        width: 100%;
+        background: var(--accent-weak);
+        border-left: 6px solid var(--accent);
+        padding: calc(var(--base-font-size) * 0.5) calc(var(--base-font-size) * 0.8);
+        font-style: normal;
+        box-shadow: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides">
+
+        <!-- 1. 表紙 -->
+        <section data-markdown class="title-slide">
+          <textarea data-template>
+            # 第1回 JS 構文基礎 + ローカル Git
+            ## 道具をそろえて、Arduino の知識を JS で書き直す
+
+            - 所要時間: **2 時間**
+            - 今日の練習: **2 問 ＋ 発展1問（宿題）**
+            - 全 10 回の **スタートの回**
+
+            Note:
+            最初の回なので、緊張をほぐすことを優先する。自己紹介はニックネームで（この講座では GitHub に名前が残るので、最初から本名を使わない習慣にする）。「Arduino でやったことは、ほとんどそのまま使える。書き方が少し変わるだけ」と最初に安心させる。
+          </textarea>
+        </section>
+
+        <!-- 2. 今日のゴール -->
+        <section data-markdown>
+          <textarea data-template>
+            ## 今日のゴール
+
+            1. **VS Code・Live Server・Console・Git** がそろって、動くのを確かめられる
+            2. Arduino の **変数 / if / for / 関数** を **JavaScript の書き方**で書ける
+            3. **`console.log`** で結果を確かめられる
+            4. 自分の PC で **コミット（セーブポイント）を作れる**（発展 / 宿題）
+
+            > 🏁 練習1・2 の結果を **Console で講師に見せられたら** 今日は合格。
+
+            Note:
+            ゴール4 は宿題に回してよい。授業内は 1〜3 を全員に。環境構築で遅れる子が出やすいので、セットアップで 25 分を超えたら、つまずいている子は講師が個別に見ながら先に進める。
+          </textarea>
+        </section>
+
+        <!-- 3. 今日の流れ -->
+        <section data-markdown>
+          <textarea data-template>
+            ## 今日の流れ（2 時間）
+
+            | 時間 | 内容 |
+            |------|------|
+            | 0:00〜0:05 | はじめに（この講座で何をするか） |
+            | 0:05〜0:25 | **道具をそろえる**（VS Code / Live Server / Git / Console） |
+            | 0:25〜0:40 | JS の書き方（変数・型・if） |
+            | 0:40〜1:00 | **練習1**: 温度で判定する |
+            | 1:00〜1:05 | 休憩 |
+            | 1:05〜1:15 | 配列・for・関数 |
+            | 1:15〜1:35 | **練習2**: 合計・平均・最大 |
+            | 1:35〜1:50 | **ローカル Git** ＋ 練習3（発展 / 宿題）の入り口 |
+            | 1:50〜2:00 | まとめ・宿題 |
+
+            Note:
+            時間はあくまで目安。セットアップが押したら、ローカル Git の説明を短くして練習3 は完全に宿題にする。練習1・2 は削らない。
+          </textarea>
+        </section>
+
+        <!-- 4. この講座の 1 年 -->
+        <section data-markdown>
+          <textarea data-template>
+            ## この講座で 1 年かけてやること
+
+            - 第1〜5回: **ブラウザで動くもの**を作る（ボタン・カウンター・クイズ）
+            - 第6〜7回: **ブラウザの外**で JS を動かす（Arduino のログを集計する！）
+            - 第8〜10回: **Next.js** でアプリを作って、**公開して発表**する
+
+            <span class="spacer"></span>
+
+            > 言語は変わる。**考え方（分ける・順番に・覚えておく・履歴を残す）は変わらない。**
+
+            Note:
+            1 年の見通しを 1 分で。特に第6回の「Arduino で取ったセンサーのログを JS で集計する」は動機づけになるので強調する。AI（Claude）は第9回から使う、それまでは自分の手で書く、という約束もここで伝えておく。
+          </textarea>
+        </section>
+
+        <!-- 5. 約束 -->
+        <section data-markdown>
+          <textarea data-template>
+            ## 最初の約束 3 つ
+
+            1. **本名・学校名・住所はコードに書かない**（GitHub は世界中から見える）
+            2. **エラーは怒られているのではない**。ヒントをくれている
+            3. **第8回までは AI を使わず、自分の手で書く**
+
+            <span class="sub">分からないときは、エラーの 1 行目を読んで、講師を呼ぶ。</span>
+
+            Note:
+            1 は今日から。Git の名前もニックネームで設定させる。2 はとても大事で、初心者は赤い文字を見て固まる。「赤い文字は先生からのヒントカード」くらいの言い方で。3 は CURRICULUM_DESIGN の方針（AI は第9回から）。
+          </textarea>
+        </section>
+
+        <!-- 6. セットアップ: 道具一覧 -->
+        <section data-markdown>
+          <textarea data-template>
+            ## 道具をそろえる（4 つ）
+
+            | 道具 | 役目 | Arduino でいうと |
+            |------|------|------------------|
+            | **VS Code** | コードを書く | Arduino IDE の編集画面 |
+            | **Live Server** | ページを開いて、保存のたびに読み直す | 書き込みボタン |
+            | **Console** | 結果とエラーを見る | シリアルモニタ |
+            | **Git** | 変更の履歴を残す | （Arduino IDE には無い） |
+
+            Note:
+            事前に家で入れてきてもらう案内を出していても、当日入っていない子は必ずいる。入っていない子は講師・補助が個別対応し、全体は先に進める。PC の管理者権限が無い場合などは、講師の予備 PC を使わせる。
+          </textarea>
+        </section>
+
+        <!-- 7. VS Code と Live Server -->
+        <section data-markdown>
+          <textarea data-template>
+            ## VS Code と Live Server
+
+            1. VS Code を起動する
+            2. 左の **拡張機能**（四角が 4 つのアイコン）→ `Live Server` を検索 → **インストール**
+            3. **ファイル → フォルダーを開く** で `practice-01-variables` を開く
+            4. `index.html` を右クリック → **Open with Live Server**
+
+            <span class="sub">ブラウザのアドレスが `http://127.0.0.1:5500/...` になっていれば OK。</span>
+
+            Note:
+            Live Server は作者が Ritwick Dey のもの（同名の別物を入れないよう画面で指さす）。教材フォルダは講師が配る（ZIP か USB）。フォルダーを開く操作が初めての子が多いので、画面共有でゆっくり。
+          </textarea>
+        </section>
+
+        <!-- 8. Console -->
+        <section data-markdown>
+          <textarea data-template>
+            ## ブラウザの Console を開く
+
+            - Windows: **`F12`** / Mac: **`⌘ + Option + I`**
+            - 上のタブを **Console** に切りかえる
+            - 下の入力欄に打ってみよう 👇
+
+            ```js
+            1 + 2
+            "ロボット" + "教室"
+            console.log("こんにちは")
+            ```
+
+            <span class="sub">Console は **電卓 ＋ シリアルモニタ**。試したいことはまずここで。</span>
+
+            Note:
+            全員が Console に何か打てるまで待つ。"ロボット" + "教室" で文字がつながることを見せ、あとの「型」の話の伏線にする。Enter で即実行される体験を楽しませる。
+          </textarea>
+        </section>
+
+        <!-- 9. Git の確認 -->
+        <section data-markdown>
+          <textarea data-template>
+            ## Git が入っているか確かめる
+
+            VS Code のターミナルを開く: **`Ctrl + @`**（Mac は `Control + @`）
+
+            ```bash
+            git --version
+            ```
+
+            - `git version 2.xx.x` のように **数字が出れば OK**
+            - `command not found` / `認識されていません` → 講師を呼ぶ
+
+            <span class="sub">Git の使い方は後半でやる。いまは「入っているか」だけ。</span>
+
+            Note:
+            Windows で入っていない場合は Git for Windows を入れ、VS Code を開き直す必要がある（PATH が反映されないため）。時間がかかる子は後半までに入れば OK、と伝えて先に進む。
+          </textarea>
+        </section>
+
+        <!-- 10. セットアップ完了チェック -->
+        <section data-markdown>
+          <textarea data-template>
+            ## セットアップ完了チェック ✅
+
+            - ☐ VS Code でフォルダーを開けた
+            - ☐ Live Server でページが開いた
+            - ☐ Console に `1 + 2` と打って `3` が出た
+            - ☐ `git --version` で数字が出た
+
+            > 4 つそろったら手を挙げる 🙋
+
+            Note:
+            手を挙げてもらって全体の進み具合を確認。7 割そろったら次へ進む。残りは補助スタッフが回る。
+          </textarea>
+        </section>
+
+        <!-- 11. Arduino との違い -->
+        <section data-markdown>
+          <textarea data-template>
+            ## Arduino と JS、ここが違う
+
+            ```cpp
+            // Arduino
+            int temperature = 28;
+            Serial.println(temperature);
+            ```
+
+            ```js
+            // JavaScript
+            let temperature = 28;
+            console.log(temperature);
+            ```
+
+            - **型（`int` / `float` / `String`）を書かない**
+            - 表示は `Serial.println` → **`console.log`**
+
+            Note:
+            「考え方は同じで、書き方が違うだけ」を繰り返す。型を書かなくても、値そのものが型を持っている（次のスライドで typeof）。
+          </textarea>
+        </section>
+
+        <!-- 12. const と let -->
+        <section data-markdown>
+          <textarea data-template>
+            ## `const` と `let`
+
+            ```js
+            const sensorName = "温度センサー"; // 入れ直さない
+            let temperature = 28;             // あとで入れ直す
+            temperature = 22;                 // OK
+            sensorName = "光センサー";         // ❌ エラー
+            ```
+
+            - 入れ直さない値 → **`const`**（迷ったらまずこちら）
+            - 入れ直す値 → **`let`**
+
+            <span class="sub">`Assignment to constant variable.` は「const に入れ直そうとしたよ」の合図。</span>
+
+            Note:
+            実際に Console でエラーを出して見せる。エラー文の英語を一緒に読む（Assignment＝代入、constant＝定数）。var は古い書き方なので使わない、とだけ言う（深入りしない）。
+          </textarea>
+        </section>
+
+        <!-- 13. 型と typeof -->
+        <section data-markdown>
+          <textarea data-template>
+            ## 値の種類（型）と `typeof`
+
+            | 種類 | 例 | `typeof` |
+            |------|----|----------|
+            | 数値 | `28` / `27.9` / `-5` | `"number"` |
+            | 文字列 | `"温度センサー"` | `"string"` |
+            | 真偽値 | `true` / `false` | `"boolean"` |
+
+            ```js
+            console.log(typeof 28);       // number
+            console.log(typeof "28");     // string
+            ```
+
+            Note:
+            Arduino の int と float は JS ではどちらも number、と補足。"28" と 28 は見た目が似ているが別物、が次の === の話につながる。
+          </textarea>
+        </section>
+
+        <!-- 14. === -->
+        <section data-markdown>
+          <textarea data-template>
+            ## 「等しい」は `===`（イコール 3 つ）
+
+            ```js
+            console.log(28 === 28);    // true
+            console.log("28" === 28);  // false（文字列と数値は別物）
+            console.log("28" == 28);   // true（!?）
+            ```
+
+            - `==` は型が違っても「だいたい同じ」で等しいにしてしまう
+            - **この講座では `===` だけ使う**
+
+            Note:
+            Arduino の == と同じ感覚で書くと、JS では思わぬところで true になる。理由の詳しい説明（型変換）は不要。「=== を使う」というルールだけ覚えさせる。
+          </textarea>
+        </section>
+
+        <!-- 15. テンプレート文字列 -->
+        <section data-markdown>
+          <textarea data-template>
+            ## 文の中に変数を入れる（テンプレート文字列）
+
+            ```js
+            const temperature = 28;
+            const result = "暑い";
+
+            console.log(`${temperature}℃ は ${result}`);
+            // → 28℃ は 暑い
+            ```
+
+            - **バッククォート** `` ` `` で囲む（`Shift + @`）
+            - `${ }` の中に変数を入れる
+
+            <span class="sub">`"` で囲むと `${temperature}` がそのまま表示される。よくある間違い。</span>
+
+            Note:
+            キーボードのバッククォートの位置を全員に確認させる（JIS キーボードは Shift + @、US 配列は左上）。Arduino の String 足し算（"温度" + String(t)）より楽、と比較してもよい。
+          </textarea>
+        </section>
+
+        <!-- 16. if -->
+        <section data-markdown>
+          <textarea data-template>
+            ## if / else if / else（Arduino と同じ）
+
+            ```js
+            function judgeTemperature(temp) {
+              if (temp >= 28) {
+                return "暑い";
+              } else if (temp >= 18) {
+                return "ちょうどいい";
+              } else {
+                return "寒い";
+              }
+            }
+            ```
+
+            - **上から順に**調べて、最初に当てはまったところで止まる
+            - **厳しい条件（28 以上）を先に** 書く
+
+            Note:
+            「18 以上を先に書いたら 30℃ はどうなる？」と問いかける。関数の形が Arduino と違う点（戻り値の型を書かない）も指摘。return で返すだけで表示はしない、を強調（練習2 でも同じ形を使う）。
+          </textarea>
+        </section>
+
+        <!-- 17. 練習1 説明 -->
+        <section data-markdown>
+          <textarea data-template>
+            ## 練習1: 温度で判定する（20 分）
+
+            [practice-01-variables](../practice-01-variables/)
+
+            1. 変数を 3 つ作る（`const` / `let` を選ぶ）
+            2. `typeof` で型を Console に出す
+            3. `judgeTemperature(temp)` を完成させる
+            4. 結果を **Console と画面** に出す（画面は `show(…)` にまかせる）
+            5. 温度を入れ直して、5 つ判定する
+
+            <span class="sub">編集するのは `main.js` だけ。`show(…)` は HTML に用意してある（自分で画面を書き換えるのは第2回）。</span>
+
+            Note:
+            TODO は上から順に。TODO 5 で同じ 3 行を何度も書くことになるが、それでよい（「くり返しが面倒」と感じたら、それが関数やループの動機になる）。早く終わった子には README の「余裕があれば」（35℃ 以上・湿度）を。
+          </textarea>
+        </section>
+
+        <!-- 18. 練習1 つまずき -->
+        <section data-markdown>
+          <textarea data-template>
+            ## 練習1 のつまずきポイント
+
+            | 症状 | 原因 |
+            |------|------|
+            | `Assignment to constant variable.` | `const` に入れ直した → `let` に |
+            | `28℃ は undefined` | 関数の中で `return` を忘れた |
+            | `${temperature}` がそのまま出る | `"` で囲んだ → バッククォート |
+            | 28℃ が「ちょうどいい」 | `if` の順番が逆 |
+
+            Note:
+            巡回しながら、多かったつまずきをこのスライドに戻って全体で共有する。境目（28 ちょうど、18 ちょうど）を試しているかも確認する。
+          </textarea>
+        </section>
+
+        <!-- 19. 練習1 振り返り -->
+        <section data-markdown>
+          <textarea data-template>
+            ## 練習1 の振り返り
+
+            - 境目の **28 ちょうど**・**18 ちょうど** はどうなった？
+            - `temperature` だけ `let` にしたのはなぜ？
+            - TODO 5 で **同じ 3 行をくり返した**。どう思った？
+
+            <span class="sub">「くり返しが面倒」は正しい感覚。後半の **for** と **関数** がその答え。</span>
+
+            Note:
+            2〜3 人に答えてもらう。くり返しの面倒さを後半の for・関数への橋渡しにする。ここで休憩（5 分）。
+          </textarea>
+        </section>
+
+        <!-- 20. 休憩 -->
+        <section data-markdown>
+          <textarea data-template>
+            ## ☕ 休憩（5 分）
+
+            - 目を休める
+            - Live Server は開いたままで OK
+
+            Note:
+            休憩中にセットアップが終わっていない子をフォロー。Git が入っていない子はここで入れる。
+          </textarea>
+        </section>
+
+        <!-- 21. 配列 -->
+        <section data-markdown>
+          <textarea data-template>
+            ## 配列（値をまとめた箱）
+
+            ```js
+            const temperatures = [21.5, 23.0, 24.5, 26.0];
+
+            console.log(temperatures[0]);       // 21.5（番号は 0 から）
+            console.log(temperatures.length);   // 4（数）
+            console.log(temperatures[temperatures.length - 1]); // 26.0（最後）
+            ```
+
+            - 番号は **0 から** 数える（Arduino と同じ）
+            - JS の配列は **自分の数（`.length`）を知っている**
+
+            Note:
+            Arduino では配列の要素数を別の変数や sizeof で管理していたが、JS では .length で分かる。最後の番号が length - 1 になる理由を指で数えて確認。
+          </textarea>
+        </section>
+
+        <!-- 22. for -->
+        <section data-markdown>
+          <textarea data-template>
+            ## for（Arduino とほぼ同じ）
+
+            ```js
+            for (let i = 0; i < temperatures.length; i++) {
+              console.log(i, temperatures[i]);
+            }
+            ```
+
+            ```
+            0 21.5
+            1 23
+            2 24.5
+            3 26
+            ```
+
+            <span class="sub">`int i` が `let i` に、`4` が `temperatures.length` に変わっただけ。</span>
+
+            Note:
+            Console に打ち込んで実行させる。23.0 が 23 と表示されることにも触れる（number は小数点以下 0 を省いて表示）。
+          </textarea>
+        </section>
+
+        <!-- 23. 関数と return -->
+        <section data-markdown>
+          <textarea data-template>
+            ## 関数で「合計」を作る
+
+            ```js
+            function sum(values) {
+              let total = 0;                       // ① 入れ物を 0 で用意
+              for (let i = 0; i < values.length; i++) {
+                total = total + values[i];         // ② 1 つずつ足す
+              }
+              return total;                        // ③ 返す
+            }
+
+            console.log(sum(temperatures));
+            ```
+
+            <span class="sub">関数は **結果を `return` で返す**。表示は関数の外で。</span>
+
+            Note:
+            この「入れ物を用意 → 1 つずつ → 返す」の型は、最大・最小・数を数えるでも同じ。練習2 で average と max を自分で書かせるので、sum はここで見せてしまってよい（練習でも自分で打たせる）。
+          </textarea>
+        </section>
+
+        <!-- 24. 最大の考え方 -->
+        <section data-markdown>
+          <textarea data-template>
+            ## 「最大」の考え方
+
+            ```
+            [21.5, 23.0, 24.5, 29.0, 28.5]
+              ↑ とりあえずの最大 = 21.5
+                    23.0 の方が大きい → 入れかえ
+                          24.5 → 入れかえ
+                                29.0 → 入れかえ
+                                      28.5 → そのまま
+            答え: 29.0
+            ```
+
+            <span class="sub">最初の候補を `0` にすると、全部マイナスのときに間違える。**1 つめを候補に**。</span>
+
+            Note:
+            コードは見せない（練習2 で書かせる）。考え方だけ。「冬の屋外で -3, -1, -7 だったら？」と問いかけ、0 から始める間違いに気づかせる。
+          </textarea>
+        </section>
+
+        <!-- 25. 練習2 説明 -->
+        <section data-markdown>
+          <textarea data-template>
+            ## 練習2: 合計・平均・最大（20 分）
+
+            [practice-02-array-loop](../practice-02-array-loop/)
+
+            1. データの数・1 つめ・最後を Console に出す
+            2. `sum(values)` を `for` で作る
+            3. `average(values)` を **`sum` を使って** 作る
+            4. `max(values)` を `for` と `if` で作る
+            5. 結果を Console と画面に出す
+
+            > 目標: 合計 **203.5** / 平均 **25.4375** / 最大 **29**
+
+            Note:
+            average の中で for を書き直す子がいたら「sum があるよね」と声をかける（関数を使い回す感覚）。早く終わった子は min / countAbove / toFixed へ。
+          </textarea>
+        </section>
+
+        <!-- 26. 練習2 つまずき -->
+        <section data-markdown>
+          <textarea data-template>
+            ## 練習2 のつまずきポイント
+
+            | 症状 | 原因 |
+            |------|------|
+            | 合計が `NaN` | `let total = 0;` の `= 0` を忘れた |
+            | 最後の値が `undefined` | `temperatures[temperatures.length]` と書いた |
+            | ブラウザが固まった | `for` の `i++` を忘れた（無限ループ） |
+            | 平均が合わない | 割る数を `8` と直接書いた・`length` のつづり |
+
+            Note:
+            無限ループで固まったら、タブを閉じて main.js を直してから開き直す。for の中に console.log(i, values[i], total) を入れて追跡させるデバッグを推奨。
+          </textarea>
+        </section>
+
+        <!-- 27. ローカル Git とは -->
+        <section data-markdown>
+          <textarea data-template>
+            ## ローカル Git ＝ 自分の PC の中で履歴を残す
+
+            - **ゲームのセーブ** と同じ
+            - **コミット** ＝ セーブポイント。「いつ・何を変えたか」が残る
+            - 失敗しても、セーブポイントに戻れる
+            - **インターネットは使わない**（GitHub に送るのは第2回以降）
+
+            <span class="sub">「最終版_本当の最終版_v3.js」を作らなくてよくなる。</span>
+
+            Note:
+            Arduino のスケッチを上書きして元に戻せなくなった経験を聞くと共感が得られやすい。ローカル（自分の PC）とリモート（GitHub）の区別は今日はローカルだけ、と明言する。
+          </textarea>
+        </section>
+
+        <!-- 28. Git の流れ -->
+        <section data-markdown>
+          <textarea data-template>
+            ## Git の基本の流れ
+
+            ```
+            git init                  ← 最初に 1 回（セーブできるフォルダにする）
+
+            編集する
+              ↓
+            git add .                 ← セーブする物を選ぶ
+              ↓
+            git commit -m "メモ"      ← セーブポイントを作る
+              ↓
+            また編集する → add → commit → …
+
+            git status / git log --oneline / git diff  ← いつでも見られる
+            ```
+
+            Note:
+            add と commit の 2 段階にする理由（選んだ物だけセーブできる）は「持ち物を選んでからセーブ」とたとえる。詳しい理由は不要。
+          </textarea>
+        </section>
+
+        <!-- 29. 最初の設定 -->
+        <section data-markdown>
+          <textarea data-template>
+            ## 最初の 1 回だけ: 名前とメールの設定
+
+            ```bash
+            git config --global user.name "ニックネーム"
+            git config --global user.email "講師が配るアドレス"
+            ```
+
+            - ⚠️ **名前はニックネーム**。本名は書かない
+            - ⚠️ **メールは講師が配るもの**。自分や家族のアドレスは入れない
+            - コミットに記録され、GitHub に送ると **世界中から見える**
+
+            Note:
+            配るアドレスは GitHub の noreply アドレスなど、個人が特定されないものを事前に用意しておく。共用 PC の場合は --global ではなくリポジトリ単位で設定させる（git config user.name ...）。
+          </textarea>
+        </section>
+
+        <!-- 30. 練習3 説明 -->
+        <section data-markdown>
+          <textarea data-template>
+            ## 練習3: 自分の PC で初コミット（発展 / 宿題）
+
+            [practice-03-local-git](../practice-03-local-git/)
+
+            1. フォルダを丸ごとコピーして `my-first-repo` にする
+            2. `steps.md` の `____` を埋めながら実行
+            3. `main.js` を書き換えるたびにコミット（**2 回**）
+            4. `git log --oneline` で 2 行並べば完成
+
+            <span class="sub">講座のリポジトリの中では `git init` しない。</span>
+
+            Note:
+            時間があれば全員で ⓪〜③（--version、config、init）までやって、残りを宿題にする。メッセージなしで commit してエディタ（vim）が開いてしまった子には Esc → :q! → Enter で抜ける方法を教える。
+          </textarea>
+        </section>
+
+        <!-- 31. まとめ -->
+        <section data-markdown>
+          <textarea data-template>
+            ## 今日のまとめ 3 行
+
+            1. 道具は **VS Code・Live Server・Console・Git**。結果とエラーは **Console** で見る
+            2. 型は書かない。**`const` / `let`**、比べるのは **`===`**、文に変数は **`` `${ }` ``**
+            3. ローカル Git は **編集 → `add` → `commit`** のくり返し
+
+            Note:
+            3 行を生徒に読み上げさせてもよい。生徒用ノートの「7. 今日のまとめ 3 行」と同じ文。
+          </textarea>
+        </section>
+
+        <!-- 32. 宿題 -->
+        <section data-markdown>
+          <textarea data-template>
+            ## 宿題
+
+            - **練習3**: `my-first-repo` で **コミットを 2 つ** 作る
+            - 次回の冒頭で `git log --oneline` の画面を見せる
+            - 練習1・2 が終わらなかった人は、続きを家で
+
+            <span class="sub">名前はニックネーム、`main.js` に本名・学校名は書かない。</span>
+
+            Note:
+            家に PC が無い・Git が入らない子は、次回の最初 10 分で一緒にやる段取りをその場で決める。責めない。
+          </textarea>
+        </section>
+
+        <!-- 33. 次回予告・リンク -->
+        <section data-markdown>
+          <textarea data-template>
+            ## 次回: ブラウザで動かす（DOM とイベント）
+
+            - 今日は `show(…)` にまかせた「画面に出す」を、**自分の JS で**書く
+            - **ボタンを押したら画面が変わる** までやる
+
+            <span class="spacer"></span>
+
+            - ハブ: [lesson-01 トップ](../)
+            - 練習1: [practice-01-variables](../practice-01-variables/)
+            - 練習2: [practice-02-array-loop](../practice-02-array-loop/)
+            - 練習3: [practice-03-local-git](../practice-03-local-git/)（発展 / 宿題）
+            - まとめ: [student-note.md](../student-note.md)
+
+            **1 年間よろしくお願いします！**
+
+            Note:
+            セットアップが終わっていない子の数を最後に確認し、次回までのフォローを決める。次回は講座リポジトリを clone して answer/lesson-02-* ブランチに提出する流れになるので、GitHub アカウントの準備（保護者の同意・ニックネームのユーザー名）を案内しておく。
+          </textarea>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Reveal.js core + plugins -->
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/markdown/markdown.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/highlight/highlight.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/notes/notes.js"></script>
+
+    <script>
+      Reveal.initialize({
+        hash: true,
+        slideNumber: true,
+        width: 1280,
+        height: 720,
+        margin: 0.06,
+        controls: true,
+        progress: true,
+        center: false,
+        transition: "slide",
+        plugins: [RevealMarkdown, RevealHighlight, RevealNotes],
+      });
+    </script>
+  </body>
+</html>

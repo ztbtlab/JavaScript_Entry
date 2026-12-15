@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>第1回: JS 構文基礎 + ローカル Git</title>
+    <style>
+      /* 最小限の見やすさ優先スタイル（色は CSS 変数でまとめる） */
+      :root {
+        --bg: #f7f7f7;
+        --panel: #fff;
+        --ink: #222;
+        --accent: #2b6cb0;
+        --accent-ink: #1a4b80;
+        --accent-weak: #eef2f7;
+        --tag-bg: #e6f0fb;
+        --badge-bg: #fde68a;
+        --badge-ink: #8a5a00;
+        --warn-bg: #fff4e5;
+        --warn-ink: #8a5a00;
+        --radius: 8px;
+      }
+      body {
+        font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        margin: 0;
+        padding: 2rem 1rem;
+        line-height: 1.7;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        background: var(--panel);
+        padding: 1.5rem 2rem;
+        border-radius: var(--radius);
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      }
+      h1 {
+        border-bottom: 3px solid var(--accent);
+        padding-bottom: 0.3rem;
+      }
+      h2 {
+        margin-top: 2rem;
+        color: var(--accent);
+      }
+      ol.practices li {
+        margin-bottom: 0.8rem;
+      }
+      code {
+        background: var(--accent-weak);
+        padding: 0.1rem 0.35rem;
+        border-radius: 4px;
+        font-size: 0.95em;
+      }
+      ul.tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: 0.5rem;
+        padding: 0;
+        list-style: none;
+      }
+      ul.tags li {
+        background: var(--tag-bg);
+        color: var(--accent-ink);
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.9rem;
+      }
+      .badge {
+        display: inline-block;
+        background: var(--badge-bg);
+        color: var(--badge-ink);
+        padding: 0.1rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        margin-left: 0.3rem;
+      }
+      .warn {
+        background: var(--warn-bg);
+        color: var(--warn-ink);
+        border-radius: 6px;
+        padding: 1rem;
+        margin-top: 1rem;
+      }
+      a {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>第1回: JS 構文基礎 + ローカル Git</h1>
+      <p>
+        今日のゴールは 3 つ。1 つめは、<strong>VS Code・Live Server・Git・ブラウザの Console</strong> という
+        この講座の道具をそろえること。2 つめは、Arduino で知っている
+        <code>変数</code> / <code>if</code> / <code>for</code> / <code>関数</code> を
+        <strong>JavaScript の書き方で書き直す</strong>こと。3 つめは、自分の PC の中で
+        <strong>変更の履歴を残す（ローカル Git）</strong>こと。
+      </p>
+
+      <h2>今日のキーワード</h2>
+      <ul class="tags" aria-label="今日のキーワード">
+        <li>VS Code</li>
+        <li>Live Server</li>
+        <li>DevTools / Console</li>
+        <li>console.log</li>
+        <li>let / const</li>
+        <li>数値 / 文字列 / 真偽値</li>
+        <li>typeof</li>
+        <li>=== （型までそろって等しい）</li>
+        <li>テンプレート文字列 `${}`</li>
+        <li>if / else if / else</li>
+        <li>配列</li>
+        <li>for</li>
+        <li>function / return</li>
+        <li>git init</li>
+        <li>git add / git commit</li>
+        <li>git log</li>
+      </ul>
+
+      <div class="warn">
+        <p><strong>⚠️ 今日はまず「道具をそろえる」ところから</strong></p>
+        <p>
+          最初の 20 分は開発環境のセットアップ。<strong>VS Code</strong>、拡張機能の
+          <strong>Live Server</strong>、<strong>Git</strong> が入っているか、講師と一緒に確認する。
+          ターミナルで <code>git --version</code> と打って、数字（バージョン）が出れば Git は OK。
+        </p>
+      </div>
+
+      <h2>授業スライド（講師用）</h2>
+      <p>
+        <a href="./slides/index.html">第1回 スライド（Reveal.js / ブラウザ全画面）</a>
+        — 授業進行用。矢印キー／スペースで進む、<code>S</code> キーでスピーカーノート表示。
+      </p>
+
+      <h2>練習問題</h2>
+      <ol class="practices">
+        <li>
+          <a href="./practice-01-variables/index.html">練習1: 温度で「暑い / ちょうどいい / 寒い」を判定する</a>
+          — <code>let</code> / <code>const</code>・<code>typeof</code>・<code>===</code>・<code>if / else if / else</code>
+        </li>
+        <li>
+          <a href="./practice-02-array-loop/index.html">練習2: センサー値の配列から合計・平均・最大を求める</a>
+          — 配列・<code>for</code>・<code>function</code> / <code>return</code>
+        </li>
+        <li>
+          <a href="./practice-03-local-git/index.html">練習3: 自分の PC で初コミットする（ローカル Git）</a>
+          <span class="badge">発展 / 宿題</span>
+          — <code>git init</code> → <code>add</code> → <code>commit</code> → <code>log</code>
+        </li>
+      </ol>
+      <p>
+        <small>
+          ※ 練習3 は<strong>発展課題</strong>。授業内は練習1・2を進め、早く終わった人だけ練習3に進む。
+          練習3は全員、宿題として家で<strong>コミットを 2 つ</strong>作ってくる。
+        </small>
+      </p>
+
+      <h2>今日の練習の進め方</h2>
+      <ul>
+        <li>
+          練習1・2 は <strong><code>main.js</code> だけ</strong>を編集する。HTML は触らなくてよい。
+        </li>
+        <li>
+          結果はまず <strong>Console</strong>（<code>console.log</code>）で確かめる。
+          画面への表示は、HTML に用意してある <code>show(…)</code> 関数にまかせる
+          （画面を自分で書き換える方法は第2回で習う）。
+        </li>
+        <li>
+          <code>answer.js</code> は<strong>講師の模範解答</strong>。授業中は開かないこと
+          （詰まった人だけ講師の許可のもとで参照）。
+        </li>
+      </ul>
+
+      <h2>うまく動かないときは</h2>
+      <ul>
+        <li>ブラウザで <code>F12</code>（または <code>⌘ + Option + I</code>）で DevTools を開き、<strong>Console タブ</strong>を見る</li>
+        <li>赤い文字のエラーの <strong>1 行目だけ</strong>を読む（英語でも OK。分からない単語だけ調べる）</li>
+        <li>あやしい変数は <code>console.log(変数名)</code> で中身を見る（Arduino の <code>Serial.println</code> と同じ役目）</li>
+        <li>カッコ <code>( )</code>・波カッコ <code>{ }</code>・クォート <code>" "</code> の閉じ忘れがないか確認する</li>
+      </ul>
+
+      <h2>生徒用ノート</h2>
+      <p>
+        今日の内容のまとめ: <a href="./student-note.md">student-note.md</a>
+        <br />
+        <small>
+          ※ このファイルは Markdown（マークダウン）という書式で書かれている。
+          ブラウザで開くと文字がそのまま見えるので、授業前に印刷した紙の方を見るか、
+          GitHub 上で開くと読みやすい表示になる。
+        </small>
+      </p>
+    </main>
+  </body>
+</html>
